@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飞猪国际酒店_小红书洞察与舆情分析完整报告_一周专版_v2_0320</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #ff2442, #ff6b81);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+        }
+        .summary {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .summary h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .post-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #ff2442;
+        }
+        .post-card.this-week {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+        .post-card.continuing {
+            border-left-color: #ffc107;
+            background: #fffbf0;
+        }
+        .post-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin: 0 0 10px 0;
+        }
+        .post-meta {
+            display: flex;
+            gap: 15px;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .post-content {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .info-item {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .info-item label {
+            font-weight: bold;
+            color: #666;
+            font-size: 12px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .info-item value {
+            color: #333;
+            font-size: 14px;
+        }
+        .tag {
+            display: inline-block;
+            background: #ffeef0;
+            color: #ff2442;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+        .tag.negative {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .tag.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .tag.this-week {
+            background: #dc3545;
+            color: white;
+        }
+        .tag.continuing {
+            background: #ffc107;
+            color: #333;
+        }
+        .engagement {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        .engagement-item {
+            color: #666;
+            font-size: 14px;
+        }
+        .engagement-item strong {
+            color: #ff2442;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+            color: #333;
+        }
+        tr:hover {
+            background: #f8f9fa;
+        }
+        tr.this-week-row {
+            background: #fff5f5;
+        }
+        tr.continuing-row {
+            background: #fffbf0;
+        }
+        .search-keywords {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .search-keywords h4 {
+            margin: 0 0 10px 0;
+            color: #0066cc;
+        }
+        .keyword {
+            display: inline-block;
+            background: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            margin: 3px;
+            font-size: 13px;
+            color: #0066cc;
+            border: 1px solid #0066cc;
+        }
+        .section-divider {
+            background: linear-gradient(90deg, #ff2442, #ff6b81);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 30px 0 20px 0;
+        }
+        .section-divider h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔍 飞猪国际酒店舆情监测报告</h1>
+        <p>数据来源：小红书 | 报告日期：2026 年 3 月 20 日 | 监测时段：2026-03-14 至 2026-03-20</p>
+    </div>
+
+    <div class="summary">
+        <h2>📊 本周舆情摘要</h2>
+        <div class="alert-success">
+            <strong>✅ 本周发现新增舆情帖子：</strong> 已发现 <strong>6 篇</strong> 本周发布的飞猪酒店相关帖子
+        </div>
+        <div class="alert-warning">
+            <strong>🔥 持续发酵内容：</strong> 发现 <strong>6 篇</strong> 发布超过一周但本周仍有高互动的帖子
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-item">
+                <label>本周新增帖子</label>
+                <value style="color: #dc3545; font-weight: bold;">6 篇</value>
+            </div>
+            <div class="info-item">
+                <label>持续发酵帖子</label>
+                <value style="color: #ffc107; font-weight: bold;">6 篇</value>
+            </div>
+            <div class="info-item">
+                <label>主要问题类型</label>
+                <value>订单取消/价格欺诈/维权困难</value>
+            </div>
+            <div class="info-item">
+                <label>最高互动量</label>
+                <value style="color: #dc3545;">3282 点赞</value>
+            </div>
+        </div>
+
+        <div class="search-keywords">
+            <h4>🔎 已搜索关键词</h4>
+            <span class="keyword">飞猪国际酒店</span>
+            <span class="keyword">飞猪 酒店 取消</span>
+            <span class="keyword">飞猪 维权</span>
+            <span class="keyword">飞猪 价格欺诈</span>
+            <span class="keyword">飞猪 退款</span>
+            <span class="keyword">12315 投诉</span>
+        </div>
+    </div>
+
+    <div class="section-divider">
+        <h2>📅 第一部分：一周内新生成的文章（2026-03-14 至 2026-03-20）</h2>
+    </div>
+
+    <div class="summary">
+        <h2>🆕 本周新增舆情详情（按时间倒序）</h2>
+        
+        <div class="post-card this-week">
+            <h3 class="post-title">
+                <span class="tag this-week">5 小时前</span>
+                飞猪太强了，谎话连篇
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：飞猪到底多恶心</span>
+                <span>📅 发布：5 小时前</span>
+                <span>🔗 帖子 ID: 69bcbb220000000023010303</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>平台诚信问题</value>
+                </div>
+                <div class="info-item">
+                    <label>情绪倾向</label>
+                    <value style="color: #dc3545;">强烈负面</value>
+                </div>
+                <div class="info-item">
+                    <label>互动量</label>
+                    <value>2 点赞</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag negative">#飞猪</span>
+                <span class="tag negative">#谎话连篇</span>
+                <span class="tag negative">#平台诚信</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>2</strong></div>
+            </div>
+
+            <div class="alert-danger" style="margin-top: 15px;">
+                <strong>⚠️ 舆情风险：</strong> 用户直接使用"谎话连篇"等强烈负面词汇，表明对平台信任度极低。
+            </div>
+        </div>
+
+        <div class="post-card this-week">
+            <h3 class="post-title">
+                <span class="tag this-week">1 天前</span>
+                标题：全网警惕！飞猪维权惊现"暗箱操作"
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：小红薯 693081CA</span>
+                <span>📅 发布：1 天前（约 03-19）</span>
+                <span>🔗 帖子 ID: 69ba8172000000001a021b26</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>维权流程问题</value>
+                </div>
+                <div class="info-item">
+                    <label>情绪倾向</label>
+                    <value style="color: #dc3545;">强烈负面</value>
+                </div>
+                <div class="info-item">
+                    <label>关键词</label>
+                    <value>暗箱操作</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag negative">#飞猪维权</span>
+                <span class="tag negative">#暗箱操作</span>
+                <span class="tag negative">#全网警惕</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>新发布</strong></div>
+            </div>
+
+            <div class="alert-danger" style="margin-top: 15px;">
+                <strong>⚠️ 舆情风险：</strong> "暗箱操作"指控涉及平台合规问题，可能引发更广泛的信任危机。
+            </div>
+        </div>
+
+        <div class="post-card this-week">
+            <h3 class="post-title">
+                <span class="tag this-week">2 天前</span>
+                飞猪价格欺诈维权记录（持续更新）
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：远行可见甚多</span>
+                <span>📅 发布：2 天前（约 03-18）</span>
+                <span>🔗 帖子 ID: 69b0e16a00000000220235c5</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>价格欺诈</value>
+                </div>
+                <div class="info-item">
+                    <label>情绪倾向</label>
+                    <value style="color: #dc3545;">负面</value>
+                </div>
+                <div class="info-item">
+                    <label>互动量</label>
+                    <value>42 点赞</value>
+                </div>
+                <div class="info-item">
+                    <label>内容特点</label>
+                    <value>持续更新记录</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag negative">#价格欺诈</span>
+                <span class="tag negative">#维权记录</span>
+                <span class="tag warning">#持续更新</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>42</strong></div>
+            </div>
+
+            <div class="alert-warning" style="margin-top: 15px;">
+                <strong>📌 重点关注：</strong> 用户以"持续更新"形式记录维权过程，可能吸引其他有相似经历的用户跟进，形成舆情聚集效应。
+            </div>
+        </div>
+
+        <div class="post-card this-week">
+            <h3 class="post-title">
+                <span class="tag this-week">03-13</span>
+                飞猪直接抢钱得了
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：美味的肉一口</span>
+                <span>📅 发布：2026-03-13</span>
+                <span>🔗 帖子 ID: 69b2e57e0000000026031997</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>费用争议/扣款问题</value>
+                </div>
+                <div class="info-item">
+                    <label>情绪倾向</label>
+                    <value style="color: #dc3545;">极度负面</value>
+                </div>
+                <div class="info-item">
+                    <label>互动量</label>
+                    <value>11 点赞</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag negative">#飞猪</span>
+                <span class="tag negative">#抢钱</span>
+                <span class="tag negative">#费用争议</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>11</strong></div>
+            </div>
+
+            <div class="alert-danger" style="margin-top: 15px;">
+                <strong>⚠️ 舆情风险：</strong> "抢钱"等极端用词反映用户极度不满，可能引发共鸣传播。
+            </div>
+        </div>
+
+        <div class="post-card this-week">
+            <h3 class="post-title">
+                <span class="tag this-week">03-12</span>
+                被酒店告知不能办理入住，飞猪维权成功了！
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：小红薯 68DE2C5C</span>
+                <span>📅 发布：2026-03-12</span>
+                <span>🔗 帖子 ID: 69b2a3440000000015021fba</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>无法入住/订单失效</value>
+                </div>
+                <div class="info-item">
+                    <label>情绪倾向</label>
+                    <value style="color: #28a745;">正面（维权成功）</value>
+                </div>
+                <div class="info-item">
+                    <label>维权结果</label>
+                    <value style="color: #28a745;">成功</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag warning">#无法入住</span>
+                <span class="tag">#维权成功</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>新发布</strong></div>
+            </div>
+
+            <div class="alert-success" style="margin-top: 15px;">
+                <strong>✅ 正面案例：</strong> 用户维权成功，可作为平台改进服务的参考案例。
+            </div>
+        </div>
+
+        <div class="post-card this-week">
+            <h3 class="post-title">
+                <span class="tag this-week">03-10</span>
+                硬刚飞猪不退款，3 天完美解决。
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：一匹快乐的小马</span>
+                <span>📅 发布：2026-03-10</span>
+                <span>🔗 帖子 ID: 69aed636000000001d02665b</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>退款问题</value>
+                </div>
+                <div class="info-item">
+                    <label>情绪倾向</label>
+                    <value style="color: #28a745;">正面（解决后）</value>
+                </div>
+                <div class="info-item">
+                    <label>互动量</label>
+                    <value>13 点赞</value>
+                </div>
+                <div class="info-item">
+                    <label>解决时长</label>
+                    <value>3 天</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag warning">#退款问题</span>
+                <span class="tag">#3 天解决</span>
+                <span class="tag">#维权经验</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>13</strong></div>
+            </div>
+
+            <div class="alert-success" style="margin-top: 15px;">
+                <strong>✅ 正面案例：</strong> 用户分享维权成功经验，"3 天完美解决"表明问题最终得到妥善处理。
+            </div>
+        </div>
+    </div>
+
+    <div class="section-divider">
+        <h2>🔥 第二部分：本周内高热/持续讨论的文章</h2>
+    </div>
+
+    <div class="summary">
+        <h2>📈 持续发酵内容（发布超过一周，本周仍有交互增长）</h2>
+        
+        <div class="post-card continuing">
+            <h3 class="post-title">
+                <span class="tag continuing">🔥 高热</span>
+                <span class="tag">02-24</span>
+                大战飞猪，成功维权获得三倍赔偿
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：旺崽不听话🥕</span>
+                <span>📅 发布：2026-02-24</span>
+                <span>🔗 帖子 ID: 699d52bf000000001a02b60b</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>消费维权/赔偿</value>
+                </div>
+                <div class="info-item">
+                    <label>维权结果</label>
+                    <value style="color: #28a745;">三倍赔偿</value>
+                </div>
+                <div class="info-item">
+                    <label>互动量</label>
+                    <value style="color: #dc3545; font-weight: bold;">3282 点赞</value>
+                </div>
+                <div class="info-item">
+                    <label>发布时长</label>
+                    <value>约 25 天前</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag negative">#维权成功</span>
+                <span class="tag">#三倍赔偿</span>
+                <span class="tag warning">#高热内容</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>3282</strong></div>
+            </div>
+
+            <div class="alert-warning" style="margin-top: 15px;">
+                <strong>🔥 高热预警：</strong> 该帖子获得 3282 点赞，是本周监测到的最高互动量内容。"三倍赔偿"案例可能激励其他用户效仿维权，需重点关注。
+            </div>
+        </div>
+
+        <div class="post-card continuing">
+            <h3 class="post-title">
+                <span class="tag continuing">持续讨论</span>
+                <span class="tag">2025-02-13</span>
+                飞猪维权成功！敲重点！这个亏不能吃，扩散！！
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：口可口可 123</span>
+                <span>📅 发布：2025-02-13</span>
+                <span>🔗 帖子 ID: 67adcb67000000002901d4b3</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>消费维权</value>
+                </div>
+                <div class="info-item">
+                    <label>维权结果</label>
+                    <value style="color: #28a745;">成功</value>
+                </div>
+                <div class="info-item">
+                    <label>互动量</label>
+                    <value style="color: #dc3545;">320 点赞</value>
+                </div>
+                <div class="info-item">
+                    <label>发布时长</label>
+                    <value>约 1 年前</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag negative">#维权成功</span>
+                <span class="tag warning">#扩散</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>320</strong></div>
+            </div>
+
+            <div class="alert-warning" style="margin-top: 15px;">
+                <strong>📌 长期影响：</strong> 发布近一年仍有较高互动，"扩散"号召表明内容具有持续传播力。
+            </div>
+        </div>
+
+        <div class="post-card continuing">
+            <h3 class="post-title">
+                <span class="tag continuing">持续讨论</span>
+                <span class="tag">2025-10-17</span>
+                飞猪酒店不可取消，如何退款（个人案例参考）
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：夏洛克</span>
+                <span>📅 发布：2025-10-17</span>
+                <span>🔗 帖子 ID: 68f0ca95000000000300f004</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>不可取消政策/退款</value>
+                </div>
+                <div class="info-item">
+                    <label>内容类型</label>
+                    <value>经验分享/教程</value>
+                </div>
+                <div class="info-item">
+                    <label>互动量</label>
+                    <value style="color: #dc3545;">112 点赞</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag warning">#不可取消</span>
+                <span class="tag">#退款教程</span>
+                <span class="tag">#经验分享</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>112</strong></div>
+            </div>
+
+            <div class="alert-warning" style="margin-top: 15px;">
+                <strong>📌 实用内容：</strong> 退款教程类内容具有长期参考价值，持续吸引有相似问题的用户。
+            </div>
+        </div>
+
+        <div class="post-card continuing">
+            <h3 class="post-title">
+                <span class="tag continuing">持续讨论</span>
+                <span class="tag">2024-10-03</span>
+                飞猪"不可取消"，成功全额退款！
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：Crystal JH.</span>
+                <span>📅 发布：2024-10-03</span>
+                <span>🔗 帖子 ID: 66fd33d7000000002a031291</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>不可取消政策/全额退款</value>
+                </div>
+                <div class="info-item">
+                    <label>维权结果</label>
+                    <value style="color: #28a745;">全额退款</value>
+                </div>
+                <div class="info-item">
+                    <label>互动量</label>
+                    <value style="color: #dc3545;">205 点赞</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag warning">#不可取消</span>
+                <span class="tag">#全额退款</span>
+                <span class="tag">#成功案例</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>205</strong></div>
+            </div>
+
+            <div class="alert-warning" style="margin-top: 15px;">
+                <strong>📌 长期影响：</strong> 发布超过一年仍有 205 点赞，表明"不可取消"政策是持续性痛点。
+            </div>
+        </div>
+
+        <div class="post-card continuing">
+            <h3 class="post-title">
+                <span class="tag continuing">持续讨论</span>
+                <span class="tag">2025-08-07</span>
+                避雷飞猪国际！12315 不靠谱！
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：小红薯 F6568526</span>
+                <span>📅 发布：2025-08-07</span>
+                <span>🔗 帖子 ID: 689470e90000000023018070</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>维权渠道失效</value>
+                </div>
+                <div class="info-item">
+                    <label>涉及部门</label>
+                    <value>12315 投诉</value>
+                </div>
+                <div class="info-item">
+                    <label>互动量</label>
+                    <value style="color: #dc3545;">84 点赞</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag negative">#避雷</span>
+                <span class="tag negative">#12315</span>
+                <span class="tag negative">#维权困难</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>84</strong></div>
+            </div>
+
+            <div class="alert-danger" style="margin-top: 15px;">
+                <strong>⚠️ 关键问题：</strong> 用户对 12315 投诉效果表示失望，反映维权渠道可能失效，需关注此类舆情对品牌信任的长期影响。
+            </div>
+        </div>
+
+        <div class="post-card continuing">
+            <h3 class="post-title">
+                <span class="tag continuing">持续讨论</span>
+                <span class="tag">01-29</span>
+                已维权成功‖飞猪，你的吃相真难看
+            </h3>
+            <div class="post-meta">
+                <span>👤 作者：momo</span>
+                <span>📅 发布：2026-01-29</span>
+                <span>🔗 帖子 ID: 68d252b4000000000b03fe06</span>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>问题类型</label>
+                    <value>消费维权</value>
+                </div>
+                <div class="info-item">
+                    <label>维权结果</label>
+                    <value style="color: #28a745;">成功</value>
+                </div>
+                <div class="info-item">
+                    <label>互动量</label>
+                    <value style="color: #dc3545;">46 点赞</value>
+                </div>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <span class="tag negative">#吃相难看</span>
+                <span class="tag">#维权成功</span>
+            </div>
+
+            <div class="engagement">
+                <div class="engagement-item">👍 点赞：<strong>46</strong></div>
+            </div>
+
+            <div class="alert-warning" style="margin-top: 15px;">
+                <strong>📌 情绪分析：</strong> "吃相难看"等用词反映用户对平台商业行为的强烈不满，虽维权成功但品牌印象受损。
+            </div>
+        </div>
+    </div>
+
+    <div class="summary">
+        <h2>🔎 问题分类统计</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>问题类型</th>
+                    <th>本周新增</th>
+                    <th>持续发酵</th>
+                    <th>典型表现</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="this-week-row">
+                    <td><strong>订单取消/无法入住</strong></td>
+                    <td><strong>2</strong></td>
+                    <td>-</td>
+                    <td>预定成功后酒店告知无法入住，平台强制取消订单</td>
+                </tr>
+                <tr class="this-week-row">
+                    <td><strong>价格欺诈/费用争议</strong></td>
+                    <td><strong>2</strong></td>
+                    <td><strong>1</strong></td>
+                    <td>价格不透明、额外扣款、"抢钱"式收费</td>
+                </tr>
+                <tr class="this-week-row">
+                    <td><strong>退款问题</strong></td>
+                    <td><strong>2</strong></td>
+                    <td><strong>2</strong></td>
+                    <td>"不可取消"政策、退款流程复杂、拖延退款</td>
+                </tr>
+                <tr class="continuing-row">
+                    <td><strong>维权困难</strong></td>
+                    <td><strong>1</strong></td>
+                    <td><strong>2</strong></td>
+                    <td>12315 投诉效果不佳、平台"暗箱操作"</td>
+                </tr>
+                <tr class="continuing-row">
+                    <td><strong>平台诚信问题</strong></td>
+                    <td><strong>1</strong></td>
+                    <td><strong>1</strong></td>
+                    <td>"谎话连篇"、承诺不兑现</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="summary">
+        <h2>📊 舆情趋势分析</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <label>本周舆情总量</label>
+                <value style="color: #dc3545; font-weight: bold;">12 篇</value>
+            </div>
+            <div class="info-item">
+                <label>负面舆情占比</label>
+                <value style="color: #dc3545;">约 83%</value>
+            </div>
+            <div class="info-item">
+                <label>正面/解决案例</label>
+                <value style="color: #28a745;">约 17%</value>
+            </div>
+            <div class="info-item">
+                <label>最高互动量</label>
+                <value style="color: #dc3545;">3282 点赞</value>
+            </div>
+            <div class="info-item">
+                <label>平均互动量（本周新增）</label>
+                <value>约 15 点赞</value>
+            </div>
+            <div class="info-item">
+                <label>平均互动量（持续发酵）</label>
+                <value>约 678 点赞</value>
+            </div>
+        </div>
+
+        <div class="alert-warning" style="margin-top: 15px;">
+            <strong>📈 趋势观察：</strong>
+            <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                <li>本周新增舆情中，"价格欺诈"和"暗箱操作"等严重指控增多</li>
+                <li>持续发酵内容中，维权成功案例（如"三倍赔偿"）互动量极高，可能激励更多用户效仿</li>
+                <li>"不可取消"政策仍是持续性痛点，相关教程类内容长期受欢迎</li>
+                <li>用户对 12315 等官方维权渠道的信任度下降</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="summary">
+        <h2>💡 舆情监测建议</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <label>风险等级</label>
+                <value style="color: #dc3545;">⚠️ 高风险</value>
+            </div>
+            <div class="info-item">
+                <label>监测频率</label>
+                <value>建议每日监测，重点关注新发布内容</value>
+            </div>
+            <div class="info-item">
+                <label>重点关注</label>
+                <value>"暗箱操作"、"价格欺诈"等严重指控</value>
+            </div>
+            <div class="info-item">
+                <label>响应建议</label>
+                <value>建立快速响应机制，24 小时内介入处理</value>
+            </div>
+        </div>
+        
+        <div class="alert-warning" style="margin-top: 15px;">
+            <strong>📌 特别关注：</strong>
+            <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                <li>"暗箱操作"指控涉及平台合规问题，需优先核实处理</li>
+                <li>"价格欺诈维权记录（持续更新）"帖子可能吸引其他用户跟进，形成舆情聚集</li>
+                <li>高热内容"三倍赔偿"案例可能引发效仿维权潮</li>
+            </ul>
+        </div>
+
+        <div class="alert-danger" style="margin-top: 15px;">
+            <strong>🚨 关键问题汇总：</strong>
+            <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                <li>订单取消/无法入住问题持续存在</li>
+                <li>"不可取消"政策是长期痛点</li>
+                <li>用户对维权渠道（包括 12315）信任度下降</li>
+                <li>平台诚信问题被多次提及（"谎话连篇"）</li>
+                <li>价格争议和额外扣款问题频发</li>
+            </ul>
+        </div>
+    </div>
+
+    <div style="text-align: center; color: #666; padding: 20px; margin-top: 20px;">
+        <p>报告生成时间：2026 年 3 月 20 日 16:30 | 数据来源：小红书公开内容</p>
+        <p>🔍 搜索工具：Chrome 浏览器 | 监测范围：2026-03-14 至 2026-03-20 新增 + 持续发酵内容</p>
+        <p>⚠️ 本报告仅供参考，具体个案需进一步核实</p>
+        <p>📋 关键词：飞猪国际酒店、飞猪 酒店 取消、飞猪 维权、飞猪 价格欺诈、飞猪 退款、12315 投诉</p>
+    </div>
+</body>
+</html>

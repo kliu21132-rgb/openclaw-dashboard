@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商服运营工作分享 - FY27 规划</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light: #f1f5f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: var(--dark);
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* ========== 封面页 ========== */
+        .cover {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+            border-radius: 24px;
+            padding: 100px 60px;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(99, 102, 241, 0.3);
+        }
+        
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 15s infinite linear;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .cover-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 24px;
+            border-radius: 50px;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .cover h1 {
+            font-size: 56px;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .cover .subtitle {
+            font-size: 24px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 50px;
+            font-weight: 300;
+            position: relative;
+        }
+        
+        .cover-meta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        
+        .cover-meta-item {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 16px;
+            font-size: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* ========== 通用幻灯片样式 ========== */
+        .slide {
+            background: white;
+            border-radius: 24px;
+            padding: 60px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+        
+        .slide-header {
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .slide-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .slide h2 {
+            font-size: 36px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .slide-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            margin-top: 10px;
+        }
+        
+        /* ========== 卡片网格 ========== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.15);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .card-icon.purple { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+        .card-icon.blue { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .card-icon.green { background: linear-gradient(135deg, #10b981, #059669); }
+        .card-icon.orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .card-icon.red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        
+        .card h3 {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .card p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* ========== 指标卡片 ========== */
+        .metric-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metric-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+        
+        .metric-value {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .metric-label {
+            font-size: 15px;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .metric-card.green { background: linear-gradient(135deg, #10b981, #059669); }
+        .metric-card.blue { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .metric-card.orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        
+        /* ========== 阶段流程 ========== */
+        .stage-flow {
+            display: flex;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stage-item {
+            flex: 1;
+            min-width: 280px;
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            border: 2px solid var(--light);
+            position: relative;
+        }
+        
+        .stage-item::after {
+            content: '→';
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30px;
+            color: var(--primary);
+            display: none;
+        }
+        
+        @media (min-width: 900px) {
+            .stage-item::after {
+                display: block;
+            }
+            .stage-item:last-child::after {
+                display: none;
+            }
+        }
+        
+        .stage-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .stage-item h4 {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .stage-item ul {
+            list-style: none;
+        }
+        
+        .stage-item li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--gray);
+            font-size: 15px;
+        }
+        
+        .stage-item li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+        }
+        
+        /* ========== 表格样式 ========== */
+        .table-container {
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 16px;
+            border: 1px solid var(--light);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--light);
+            color: var(--dark);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover td {
+            background: #f8fafc;
+        }
+        
+        /* ========== 时间线 ========== */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+            margin: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 35px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 35px;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        
+        .timeline-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .timeline-item h4 {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-item p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+        
+        /* ========== 高亮框 ========== */
+        .highlight-box {
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 5px solid;
+        }
+        
+        .highlight-box.info {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left-color: var(--primary);
+        }
+        
+        .highlight-box.success {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-left-color: var(--success);
+        }
+        
+        .highlight-box.warning {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-left-color: var(--warning);
+        }
+        
+        .highlight-box.danger {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-left-color: var(--danger);
+        }
+        
+        .highlight-box h4 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .highlight-box p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        
+        /* ========== 清单样式 ========== */
+        .checklist {
+            list-style: none;
+            margin: 25px 0;
+        }
+        
+        .checklist li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            border-bottom: 1px dashed var(--light);
+            font-size: 16px;
+            color: var(--dark);
+        }
+        
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            line-height: 28px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        /* ========== 建议卡片 ========== */
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .suggestion-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid var(--light);
+            transition: all 0.3s ease;
+        }
+        
+        .suggestion-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.1);
+        }
+        
+        .suggestion-card h4 {
+            font-size: 18px;
+            color: var(--dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .suggestion-card p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* ========== 页脚 ========== */
+        .footer {
+            background: linear-gradient(135deg, var(--dark), #334155);
+            border-radius: 24px;
+            padding: 60px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+        }
+        
+        .footer h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .footer p {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        
+        .footer-contact {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* ========== 打印优化 ========== */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .slide {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+            .cover {
+                background: linear-gradient(135deg, #6366f1, #8b5cf6);
+                -webkit-print-color-adjust: exact;
+            }
+        }
+        
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .cover {
+                padding: 60px 30px;
+            }
+            .cover h1 {
+                font-size: 36px;
+            }
+            .slide {
+                padding: 30px 20px;
+            }
+            .slide h2 {
+                font-size: 28px;
+            }
+            .metric-value {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 封面页 -->
+        <div class="cover">
+            <div class="cover-badge">🎯 FY27 年度规划</div>
+            <h1>商服运营工作分享</h1>
+            <p class="subtitle">构建卓越服务体系 · 驱动业务持续增长</p>
+            <div class="cover-meta">
+                <div class="cover-meta-item">⏱️ 30-40 分钟</div>
+                <div class="cover-meta-item">📅 2026 年 3 月</div>
+                <div class="cover-meta-item">👤 刘坤</div>
+                <div class="cover-meta-item">🏨 国际酒店商服</div>
+            </div>
+        </div>
+
+        <!-- 目录页 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">01</span>
+                <h2>目录导航</h2>
+                <p class="slide-subtitle">本次分享的内容框架</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card" style="border-left: 4px solid var(--primary);">
+                    <div class="card-icon purple">📋</div>
+                    <h3>商服运营概述</h3>
+                    <p>职责定位与核心价值，了解商服运营的工作范畴</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--secondary);">
+                    <div class="card-icon purple">🚀</div>
+                    <h3>FY27 核心项目</h3>
+                    <p>三大核心项目详解，构建商家服务管控体系</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--accent);">
+                    <div class="card-icon blue">📊</div>
+                    <h3>服务标准体系</h3>
+                    <p>SLA 标准化流程与服务质量指标</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--success);">
+                    <div class="card-icon green">💰</div>
+                    <h3>降本增效</h3>
+                    <p>赔付追缴目标与 AI 自动化建设</p>
+                </div>
+                <div class="card" style="border-left: 4px solid var(--warning);">
+                    <div class="card-icon orange">💡</div>
+                    <h3>优化建议</h3>
+                    <p>持续改进方向与最佳实践</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第一部分：商服运营概述 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">02</span>
+                <h2>商服运营概述</h2>
+                <p class="slide-subtitle">职责定位与核心价值</p>
+            </div>
+            
+            <div class="highlight-box info">
+                <h4>🎯 核心定位</h4>
+                <p>连接平台、商家与消费者的桥梁，保障国际酒店业务的服务质量与用户体验，驱动业务健康可持续增长</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon purple">📋</div>
+                    <h3>商家服务管理</h3>
+                    <p>制定服务标准、监督执行、考核评估，建立完善的商家服务体系</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon blue">📊</div>
+                    <h3>服务质量监控</h3>
+                    <p>实时监控服务指标、预警异常、推动改进，确保服务质量稳定</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon green">💰</div>
+                    <h3>赔付追缴管理</h3>
+                    <p>处理客诉赔付、向责任方追缴、降低平台损失，维护平台利益</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon orange">🔄</div>
+                    <h3>流程优化迭代</h3>
+                    <p>持续优化服务 SOP、提升效率与准确率，推动服务升级</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon red">📉</div>
+                    <h3>成本控制</h3>
+                    <p>降低外包人力成本、提升自动化水平，实现降本增效</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第二部分：FY27 核心项目 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">03</span>
+                <h2>FY27 核心项目规划</h2>
+                <p class="slide-subtitle">三大核心项目驱动服务升级</p>
+            </div>
+            
+            <div class="metric-cards">
+                <div class="metric-card">
+                    <div class="metric-value">3</div>
+                    <div class="metric-label">核心项目</div>
+                </div>
+                <div class="metric-card green">
+                    <div class="metric-value">85%</div>
+                    <div class="metric-label">赔付追缴目标</div>
+                </div>
+                <div class="metric-card blue">
+                    <div class="metric-value">90%</div>
+                    <div class="metric-label">工单准确率</div>
+                </div>
+                <div class="metric-card orange">
+                    <div class="metric-value">50%</div>
+                    <div class="metric-label">自动化覆盖率</div>
+                </div>
+            </div>
+            
+            <div class="stage-flow">
+                <div class="stage-item">
+                    <span class="stage-badge">项目 01</span>
+                    <h4>📊 商家服务管控</h4>
+                    <ul>
+                        <li>三阶段管控体系</li>
+                        <li>AI 智能预警</li>
+                        <li>服务分机制</li>
+                        <li>良性竞争生态</li>
+                    </ul>
+                </div>
+                <div class="stage-item">
+                    <span class="stage-badge">项目 02</span>
+                    <h4>📋 SLA 标准化</h4>
+                    <ul>
+                        <li>服务流程标准化</li>
+                        <li>质量指标体系</li>
+                        <li>质检与宣导</li>
+                        <li>持续迭代优化</li>
+                    </ul>
+                </div>
+                <div class="stage-item">
+                    <span class="stage-badge">项目 03</span>
+                    <h4>💰 降服务成本</h4>
+                    <ul>
+                        <li>赔付追缴 85%</li>
+                        <li>人力成本优化</li>
+                        <li>AI 自动化建设</li>
+                        <li>效率提升 40%+</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 项目 1 详解 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">04</span>
+                <h2>项目 1：商家服务管控</h2>
+                <p class="slide-subtitle">三阶段构建管控体系</p>
+            </div>
+            
+            <div class="stage-flow">
+                <div class="stage-item" style="border-top: 4px solid #10b981;">
+                    <span class="stage-badge" style="background: linear-gradient(135deg, #10b981, #059669);">阶段一</span>
+                    <h4>🔔 自动化风控预警</h4>
+                    <ul>
+                        <li>AI 智能预警系统</li>
+                        <li>实时监控服务指标</li>
+                        <li>未达标限期整改</li>
+                        <li><strong>目标：风险早发现</strong></li>
+                    </ul>
+                </div>
+                <div class="stage-item" style="border-top: 4px solid #f59e0b;">
+                    <span class="stage-badge" style="background: linear-gradient(135deg, #f59e0b, #d97706);">阶段二</span>
+                    <h4>⭐ 商家服务分机制</h4>
+                    <ul>
+                        <li>服务能力综合打分</li>
+                        <li>激励惩罚机制</li>
+                        <li>优质商家奖励</li>
+                        <li><strong>目标：差异化运营</strong></li>
+                    </ul>
+                </div>
+                <div class="stage-item" style="border-top: 4px solid #6366f1;">
+                    <span class="stage-badge" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">阶段三</span>
+                    <h4>🏆 激发良性竞争</h4>
+                    <ul>
+                        <li>服务分影响排序</li>
+                        <li>服务分影响展示</li>
+                        <li>正向循环生态</li>
+                        <li><strong>目标：自我驱动</strong></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="highlight-box success">
+                <h4>✅ 预期成果</h4>
+                <p>通过三阶段建设，形成商家服务的自动化管控闭环，提升整体服务质量，降低平台风险，最终实现商家自我驱动、良性竞争的生态体系</p>
+            </div>
+        </div>
+
+        <!-- 项目 2 详解 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">05</span>
+                <h2>项目 2：服务流程 SLA 标准化</h2>
+                <p class="slide-subtitle">完善服务规范体系</p>
+            </div>
+            
+            <div class="highlight-box info">
+                <h4>📌 FY26 已完成落地</h4>
+                <p>商家侧六大场景 SOP 更新落地 | 《商家服务 SLA 白皮书》发布 | 商家签订服务 SLA 协议</p>
+            </div>
+            
+            <h3 style="margin: 30px 0 20px 0; font-size: 22px;">🎯 FY27 核心指标</h3>
+            <div class="metric-cards">
+                <div class="metric-card" style="background: linear-gradient(135deg, #10b981, #059669);">
+                    <div class="metric-value">20% → 10%</div>
+                    <div class="metric-label">赔付追缴商家申诉率</div>
+                </div>
+                <div class="metric-card" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                    <div class="metric-value">≥90%</div>
+                    <div class="metric-label">工单准确率</div>
+                </div>
+                <div class="metric-card" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                    <div class="metric-value">100%</div>
+                    <div class="metric-label">SOP 覆盖率</div>
+                </div>
+            </div>
+            
+            <h3 style="margin: 30px 0 20px 0; font-size: 22px;">📝 服务质检与商家宣导</h3>
+            <ul class="checklist">
+                <li><strong>服务规则质检</strong>：每周联合服务针对 TOP 问题批量抽查复盘，持续完善 SOP</li>
+                <li><strong>商家规则宣导</strong>：定期培训与沟通，提升商家服务意识和能力</li>
+                <li><strong>SOP 迭代优化</strong>：根据执行反馈持续优化客服执行 SOP，提升小二执行准确率</li>
+            </ul>
+        </div>
+
+        <!-- 服务规范标准 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">06</span>
+                <h2>国际酒店商家服务规范</h2>
+                <p class="slide-subtitle">服务基本原则与标准</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon purple">✓</div>
+                    <h3>真实性原则</h3>
+                    <p>酒店信息、图片、价格必须真实准确，不得虚假宣传</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon blue">⚡</div>
+                    <h3>及时性原则</h3>
+                    <p>订单确认、问题响应必须及时，保障用户体验</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon green">=</div>
+                    <h3>一致性原则</h3>
+                    <p>线上描述与线下服务保持一致，避免落差</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon orange">📋</div>
+                    <h3>合规性原则</h3>
+                    <p>遵守法律法规和平台规则，规范经营</p>
+                </div>
+            </div>
+            
+            <h3 style="margin: 30px 0 20px 0; font-size: 22px;">⏱️ 订单确认时效标准</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>订单类型</th>
+                            <th>确认时效</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>即时确认</strong></td>
+                            <td>秒级确认</td>
+                            <td>开通即时确认的酒店</td>
+                        </tr>
+                        <tr>
+                            <td><strong>人工确认</strong></td>
+                            <td>≤30 分钟</td>
+                            <td>工作时间内</td>
+                        </tr>
+                        <tr>
+                            <td><strong>非工作时间</strong></td>
+                            <td>≤2 小时</td>
+                            <td>次日 10:00 前</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 服务质量指标 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">07</span>
+                <h2>服务质量核心指标</h2>
+                <p class="slide-subtitle">可量化的服务质量标准</p>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>指标名称</th>
+                            <th>目标值</th>
+                            <th>计算方式</th>
+                            <th>权重</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>订单确认率</strong></td>
+                            <td>≥95%</td>
+                            <td>确认订单数/总订单数</td>
+                            <td>25%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>拒单率</strong></td>
+                            <td>≤5%</td>
+                            <td>拒单数/总订单数</td>
+                            <td>20%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>客户满意度</strong></td>
+                            <td>≥4.5 分</td>
+                            <td>5 分制评价</td>
+                            <td>25%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>投诉率</strong></td>
+                            <td>≤2%</td>
+                            <td>投诉订单数/总订单数</td>
+                            <td>15%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>响应时效</strong></td>
+                            <td>≤30 分钟</td>
+                            <td>平均响应时间</td>
+                            <td>15%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="highlight-box warning">
+                <h4>⚠️ 商家评分等级与权益</h4>
+                <p><strong>优秀 (4.8-5.0)</strong> → 流量倾斜、优先推荐 &nbsp;|&nbsp; <strong>良好 (4.5-4.7)</strong> → 正常展示 &nbsp;|&nbsp; <strong>合格 (4.0-4.4)</strong> → 需改进 &nbsp;|&nbsp; <strong>不合格 (&lt;4.0)</strong> → 整改、降权</p>
+            </div>
+        </div>
+
+        <!-- 投诉处理流程 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">08</span>
+                <h2>投诉处理流程</h2>
+                <p class="slide-subtitle">标准化投诉响应机制</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-badge">步骤 01</span>
+                    <h4>客户投诉 → 商家接收</h4>
+                    <p><strong>时效要求：≤30 分钟</strong> | 确保投诉及时响应，首问责任制</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-badge">步骤 02</span>
+                    <h4>核实情况</h4>
+                    <p><strong>时效要求：≤2 小时</strong> | 全面了解问题，收集相关证据</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-badge">步骤 03</span>
+                    <h4>提出方案</h4>
+                    <p><strong>时效要求：≤4 小时</strong> | 根据情况制定合理解决方案</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-badge">步骤 04</span>
+                    <h4>执行解决</h4>
+                    <p><strong>时效要求：≤24 小时</strong> | 落实解决方案，确保问题闭环</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-badge">步骤 05</span>
+                    <h4>回访确认 → 闭环</h4>
+                    <p><strong>时效要求：48 小时内</strong> | 确认客户满意度，完成闭环</p>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>投诉级别</th>
+                            <th>响应时效</th>
+                            <th>处理时效</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>一般投诉</strong></td>
+                            <td>≤30 分钟</td>
+                            <td>≤24 小时</td>
+                            <td>普通服务问题</td>
+                        </tr>
+                        <tr>
+                            <td><strong>紧急投诉</strong></td>
+                            <td>≤15 分钟</td>
+                            <td>≤4 小时</td>
+                            <td>影响入住的问题</td>
+                        </tr>
+                        <tr>
+                            <td><strong>重大投诉</strong></td>
+                            <td>≤10 分钟</td>
+                            <td>≤2 小时</td>
+                            <td>安全、卫生等重大问题</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 项目 3 详解 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">09</span>
+                <h2>项目 3：降服务成本</h2>
+                <p class="slide-subtitle">赔付追缴与成本优化</p>
+            </div>
+            
+            <h3 style="margin: 30px 0 20px 0; font-size: 22px;">💰 赔付追缴目标</h3>
+            <div class="metric-cards">
+                <div class="metric-card" style="background: linear-gradient(135deg, #10b981, #059669);">
+                    <div class="metric-value">85%</div>
+                    <div class="metric-label">FY27 赔付追缴目标</div>
+                </div>
+                <div class="metric-card" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                    <div class="metric-value">&lt;3 月</div>
+                    <div class="metric-label">追缴周期</div>
+                </div>
+                <div class="metric-card" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                    <div class="metric-value">5%</div>
+                    <div class="metric-label">充值资金池占比</div>
+                </div>
+                <div class="metric-card" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                    <div class="metric-value">15%</div>
+                    <div class="metric-label">不认责比例</div>
+                </div>
+            </div>
+            
+            <h3 style="margin: 30px 0 20px 0; font-size: 22px;">📉 降外包人力成本</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>📊 准确评估订单量</h4>
+                    <p>根据业务预测合理配置人力资源，避免人力浪费或不足</p>
+                </div>
+                <div class="card">
+                    <h4>💵 单订单成本达标</h4>
+                    <p><strong>B2B: 1 元</strong> | <strong>B2C: 4.6 元</strong>，持续优化成本结构</p>
+                </div>
+                <div class="card">
+                    <h4>🤖 AI 技术优化</h4>
+                    <p>减少重复性工作，提升服务响应效率，降低人力与时间成本</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI 应用 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">10</span>
+                <h2>AI 技术应用与自动化</h2>
+                <p class="slide-subtitle">智能化驱动效率提升</p>
+            </div>
+            
+            <div class="highlight-box success">
+                <h4>🎯 核心目标</h4>
+                <p>利用 AI 技术优化重复性工作，提升服务响应效率，降低人力与时间成本，实现自动化覆盖率 50%+</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon purple">📚</div>
+                    <h3>动态知识库</h3>
+                    <p>通过 AI 构建动态知识库，自动更新常见问题与解决方案，减少重复性人工操作，提升响应速度</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon blue">🏷️</div>
+                    <h3>工单自动分类</h3>
+                    <p>工单自动分类系统，智能识别高频问题并优化路由，提升处理效率 40% 以上</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon green">📊</div>
+                    <h3>智能决策支持</h3>
+                    <p>通过 AI 分析历史数据，为人工决策提供智能化支持，提升决策质量与一致性</p>
+                </div>
+            </div>
+            
+            <div class="highlight-box info">
+                <h4>💡 预期收益</h4>
+                <p><strong>减少 30-50%</strong> 重复性人工操作 &nbsp;|&nbsp; <strong>提升 40%+</strong> 工单处理效率 &nbsp;|&nbsp; <strong>降低人力成本</strong>，优化资源配置</p>
+            </div>
+        </div>
+
+        <!-- FY27 里程碑 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">11</span>
+                <h2>FY27 关键里程碑</h2>
+                <p class="slide-subtitle">季度目标与交付物</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-badge">FY27 Q1</span>
+                    <h4>🚀 启动与基础建设</h4>
+                    <p>完成商家服务管控阶段一建设 | 上线 AI 智能预警系统 | 建立基础数据监控体系</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-badge">FY27 Q2</span>
+                    <h4>⭐ 服务分机制试点</h4>
+                    <p>启动商家服务分机制试点 | 完善服务 SLA 迭代优化 | 工单准确率达 85%</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-badge">FY27 Q3</span>
+                    <h4>📈 全面推广</h4>
+                    <p>全面推广服务分机制 | 赔付追缴率达到 75% | AI 自动化覆盖率 30%</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-badge">FY27 Q4</span>
+                    <h4>🏆 目标达成</h4>
+                    <p>形成良性竞争生态 | 赔付追缴率达到 85% 目标 | 工单准确率≥90%</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 优化建议 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">12</span>
+                <h2>💡 优化建议</h2>
+                <p class="slide-subtitle">让汇报更出色的建议</p>
+            </div>
+            
+            <div class="highlight-box info">
+                <h4>📌 以下内容可以考虑增加</h4>
+            </div>
+            
+            <div class="suggestion-grid">
+                <div class="suggestion-card">
+                    <h4>📊 增加历史数据对比</h4>
+                    <p>展示 FY26 实际达成 vs FY27 目标，用数据说话，体现目标的合理性与挑战性</p>
+                </div>
+                <div class="suggestion-card">
+                    <h4>🎯 增加风险评估</h4>
+                    <p>识别潜在风险点（如商家配合度、系统建设延期等），并给出应对预案</p>
+                </div>
+                <div class="suggestion-card">
+                    <h4>👥 增加团队分工</h4>
+                    <p>明确各项目负责人、关键干系人、协作机制，体现组织保障</p>
+                </div>
+                <div class="suggestion-card">
+                    <h4>📈 增加 ROI 分析</h4>
+                    <p>量化项目投入产出比，如 AI 建设投入 vs 人力成本节省，增强说服力</p>
+                </div>
+                <div class="suggestion-card">
+                    <h4>🏆 增加标杆案例</h4>
+                    <p>分享 1-2 个优秀商家服务案例，用故事增强感染力和可复制性</p>
+                </div>
+                <div class="suggestion-card">
+                    <h4>📱 增加可视化图表</h4>
+                    <p>用趋势图、柱状图、饼图展示数据，比纯文字更直观、更有冲击力</p>
+                </div>
+                <div class="suggestion-card">
+                    <h4>🎬 增加互动环节</h4>
+                    <p>设计 1-2 个互动问题，如"大家认为最大的挑战是什么"，提升参与感</p>
+                </div>
+                <div class="suggestion-card">
+                    <h4>📋 增加一页 Summary</h4>
+                    <p>最后一页用 3-5 个 bullet points 总结核心信息，帮助听众带走关键内容</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 总结页 -->
+        <div class="slide">
+            <div class="slide-header">
+                <span class="slide-number">13</span>
+                <h2>核心总结</h2>
+                <p class="slide-subtitle">关键信息回顾</p>
+            </div>
+            
+            <div class="highlight-box success">
+                <h4>🎯 FY27 核心目标</h4>
+                <p><strong>3 大核心项目</strong> 驱动服务升级 | <strong>85%</strong> 赔付追缴率 | <strong>90%</strong> 工单准确率 | <strong>50%+</strong> 自动化覆盖率</p>
+            </div>
+            
+            <ul class="checklist">
+                <li><strong>商家服务管控</strong>：三阶段建设，从预警到服务分，最终形成良性竞争生态</li>
+                <li><strong>SLA 标准化</strong>：完善服务规范体系，申诉率从 20% 降至 10%</li>
+                <li><strong>降本增效</strong>：赔付追缴 85% 目标，AI 自动化减少 30-50% 重复工作</li>
+                <li><strong>季度里程碑</strong>：Q1 启动 → Q2 试点 → Q3 推广 → Q4 达标</li>
+            </ul>
+            
+            <div class="highlight-box info" style="margin-top: 30px;">
+                <h4>💪 成功关键</h4>
+                <p>跨团队紧密协作 + 数据驱动决策 + 持续迭代优化 + 商家共建生态</p>
+            </div>
+        </div>
+
+        <!-- 结束页 -->
+        <div class="footer">
+            <h2>🙏 感谢聆听</h2>
+            <p>欢迎提问与交流</p>
+            <div class="footer-contact">
+                <div class="footer-contact-item">📧 liukun@example.com</div>
+                <div class="footer-contact-item">📱 XXX-XXXX-XXXX</div>
+                <div class="footer-contact-item">🏢 国际酒店商服运营</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "skills": {
+    "self-improving-agent": {
+      "version": "3.0.5",
+      "installedAt": 1774253282041
+    },
+    "liang-tavily-search": {
+      "version": "1.0.1",
+      "installedAt": 1774257481989
+    },
+    "agent-browser": {
+      "version": "0.2.0",
+      "installedAt": 1774258681921
+    },
+    "notion": {
+      "version": "1.0.0",
+      "installedAt": 1774259701266
+    },
+    "auto-updater": {
+      "version": "1.0.0",
+      "installedAt": 1774264261851
+    },
+    "nano-pdf": {
+      "version": "1.0.0",
+      "installedAt": 1774264621110
+    },
+    "api-gateway": {
+      "version": "1.0.70",
+      "installedAt": 1774265231621
+    },
+    "word-docx": {
+      "version": "1.0.2",
+      "installedAt": 1774267501639
+    },
+    "openclaw-backup": {
+      "version": "1.0.0",
+      "installedAt": 1774324382310
+    }
+  }
+}

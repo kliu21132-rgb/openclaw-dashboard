@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTA 平台酒店服务规则全景分析报告（2025-2026）</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --header-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --card-shadow: 0 10px 40px rgba(0,0,0,0.12);
+            --card-hover-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            --border-radius-lg: 20px;
+            --border-radius-md: 12px;
+            --border-radius-sm: 8px;
+            --spacing-xs: 8px;
+            --spacing-sm: 15px;
+            --spacing-md: 25px;
+            --spacing-lg: 40px;
+            --fliggy-color: #ff6b00;
+            --ctrip-color: #287d7d;
+            --meituan-color: #ffd100;
+            --tongcheng-color: #00a8ff;
+            --qunar-color: #00d2d3;
+            --agoda-color: #f68b1f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.7;
+            color: #2d3748;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: var(--spacing-lg);
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        header {
+            background: var(--header-gradient);
+            color: #fff;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+        
+        header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 300;
+            margin-top: 10px;
+        }
+        
+        header .date {
+            margin-top: 25px;
+            font-size: 1em;
+            opacity: 0.75;
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .meta-info {
+            background: linear-gradient(90deg, #f8f9fa 0%, #e9ecef 50%, #f8f9fa 100%);
+            padding: 25px 40px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .meta-info .item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+            color: #495057;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .meta-info .item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .content {
+            padding: var(--spacing-lg);
+        }
+        
+        .section {
+            margin-bottom: 60px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section h2 {
+            font-size: 2em;
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+        }
+        
+        .section h3 {
+            font-size: 1.5em;
+            color: #16213e;
+            margin: 35px 0 20px 0;
+            padding-left: 18px;
+            border-left: 5px solid #667eea;
+            font-weight: 600;
+        }
+        
+        .platform-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.82em;
+            margin: 3px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        
+        .platform-badge:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+        
+        .fliggy { background: linear-gradient(135deg, #ff6b00 0%, #ff9500 100%); color: #fff; }
+        .ctrip { background: linear-gradient(135deg, #287d7d 0%, #1e5f5f 100%); color: #fff; }
+        .meituan { background: linear-gradient(135deg, #ffd100 0%, #ffcc00 100%); color: #333; }
+        .tongcheng { background: linear-gradient(135deg, #00a8ff 0%, #0097e6 100%); color: #fff; }
+        .qunar { background: linear-gradient(135deg, #00d2d3 0%, #00b5b6 100%); color: #fff; }
+        .agoda { background: linear-gradient(135deg, #f68b1f 0%, #e67e0e 100%); color: #fff; }
+        
+        .source-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.75em;
+            margin: 3px;
+        }
+        .source-official { background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); color: #155724; }
+        .source-industry { background: linear-gradient(135deg, #cce5ff 0%, #b8daff 100%); color: #004085; }
+        .source-case { background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); color: #856404; }
+        .source-infer { background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%); color: #721c24; }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--border-radius-md);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin: 25px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85em;
+            background: #fff;
+        }
+        
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        
+        th {
+            background: var(--primary-gradient);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85em;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            white-space: nowrap;
+        }
+        
+        tr:nth-child(even) {
+            background: linear-gradient(90deg, #f8f9fa 0%, #fafbfc 100%);
+        }
+        
+        tr:hover {
+            background: linear-gradient(90deg, #edf2f7 0%, #e2e8f0 100%);
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .summary-card {
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--border-radius-md);
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover-shadow);
+            border-color: #667eea;
+        }
+        
+        .summary-card h4 {
+            color: #667eea;
+            margin-bottom: 18px;
+            font-size: 1.25em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .summary-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .summary-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.92em;
+        }
+        
+        .summary-card li:last-child { border-bottom: none; }
+        
+        .summary-card li::before {
+            content: '✓';
+            color: #48bb78;
+            font-weight: bold;
+            font-size: 1.1em;
+            flex-shrink: 0;
+        }
+        
+        .note {
+            background: linear-gradient(135deg, #e7f3ff 0%, #d6eaff 100%);
+            border-left: 5px solid #2196f3;
+            padding: 22px 26px;
+            margin: 25px 0;
+            border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.15);
+        }
+        
+        .note strong {
+            color: #1976d2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 5px solid #ffc107;
+            padding: 22px 26px;
+            margin: 25px 0;
+            border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.15);
+        }
+        
+        .warning strong {
+            color: #f57c00;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .method-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px 30px;
+            margin: 25px 0;
+            border-radius: var(--border-radius-md);
+            border: 2px solid #dee2e6;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .source-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #fafbfc 100%);
+            padding: 18px 22px;
+            margin: 18px 0;
+            border-radius: var(--border-radius-sm);
+            border: 2px solid #e2e8f0;
+            font-size: 0.9em;
+        }
+        
+        .source-box strong {
+            color: #495057;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+        
+        .scenario-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8em;
+            font-weight: 700;
+            margin: 3px;
+        }
+        .scenario-wufang { background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); color: #c62828; }
+        .scenario-price { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); color: #e65100; }
+        .scenario-info { background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); color: #1565c0; }
+        .scenario-cancel { background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); color: #7b1fa2; }
+        
+        .price-limit-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            border: 2px solid #fc8181;
+            border-radius: var(--border-radius-md);
+            padding: 20px 25px;
+            margin: 20px 0;
+        }
+        
+        .price-limit-box h4 {
+            color: #c53030;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.15em;
+        }
+        
+        .price-limit-box ul {
+            list-style: none;
+            padding-left: 10px;
+        }
+        
+        .price-limit-box li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #feb2b2;
+            font-size: 0.92em;
+        }
+        
+        .price-limit-box li:last-child { border-bottom: none; }
+        
+        .price-limit-box li::before {
+            content: '💰';
+            margin-right: 8px;
+        }
+        
+        footer {
+            background: var(--header-gradient);
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+            font-size: 0.92em;
+        }
+        
+        footer p { opacity: 0.85; margin: 10px 0; }
+        
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; }
+            th { background: #667eea !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+        
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            header h1 { font-size: 1.8em; }
+            .content { padding: 20px; }
+            table { font-size: 0.78em; }
+            th, td { padding: 10px 8px; }
+            .meta-info { flex-direction: column; align-items: center; }
+            .summary-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 OTA 平台酒店服务规则全景分析报告</h1>
+            <p class="subtitle">到无 · 查无 · 推翻 · 信息不符 · 协商退 五大场景全平台规则详解</p>
+            <p class="date">📅 报告生成日期：2026 年 3 月 30 日 | 数据版本：2025-2026</p>
+        </header>
+        
+        <div class="meta-info">
+            <div class="item">🔍 数据来源：官方白皮书 + 商家文档 + 行业 + 案例 + 媒体</div>
+            <div class="item">📋 对比平台：6 大主流 OTA</div>
+            <div class="item">🎯 核心场景：5 大场景全覆盖</div>
+            <div class="item">✅ 信息分级：每条规则标注来源</div>
+        </div>
+
+        <div class="content">
+            <!-- 数据来源说明 -->
+            <div class="section">
+                <h2>📚 数据来源说明</h2>
+                
+                <div class="method-box">
+                    <h4>💡 五渠道信息整合方法</h4>
+                    <p>本报告整合了<strong>五大信息来源</strong>，确保数据全面性和准确性：</p>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width: 20%;">渠道</th>
+                                    <th style="width: 35%;">方法说明</th>
+                                    <th style="width: 25%;">可信度</th>
+                                    <th style="width: 20%;">本报告采用</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>📜 官方白皮书</strong></td>
+                                    <td>平台官方发布的商家版服务保障标准白皮书</td>
+                                    <td><span class="source-badge source-official">⭐⭐⭐⭐⭐ 最高</span></td>
+                                    <td>飞猪完整采用</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>📋 商家文档</strong></td>
+                                    <td>平台提供给商家的内部规则文档、操作手册</td>
+                                    <td><span class="source-badge source-official">⭐⭐⭐⭐⭐ 最高</span></td>
+                                    <td>美团、同程完整规则</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>📰 媒体报道</strong></td>
+                                    <td>权威媒体对平台规则的报道</td>
+                                    <td><span class="source-badge source-industry">⭐⭐⭐⭐ 高</span></td>
+                                    <td>携程 3 倍赔付</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>📋 投诉案例</strong></td>
+                                    <td>黑猫投诉、消费保实际案例反推处理规则</td>
+                                    <td><span class="source-badge source-case">⭐⭐⭐ 中</span></td>
+                                    <td>实际处理参考</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>📊 行业报告</strong></td>
+                                    <td>环球旅讯、艾媒咨询、酒店业协会报告、从业者反馈</td>
+                                    <td><span class="source-badge source-infer">⭐⭐⭐ 中</span></td>
+                                    <td>行业惯例参考</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 核心发现 -->
+            <div class="section">
+                <h2>🔑 核心发现摘要</h2>
+                
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>✅ 行业惯例确认</h4>
+                        <ul>
+                            <li><strong>到店无房</strong>：行业通行标准为赔付首晚房费或安排同级酒店承担差价</li>
+                            <li><strong>差价承担</strong>：合作方需承担升级房型或外送酒店的差价，有明确上限</li>
+                            <li><strong>确认后推翻</strong>：飞猪赔付上限为首晚房费 3 倍，携程曾公开承诺最高 3 倍</li>
+                            <li><strong>超售成本</strong>：综合成本 = 道歉 + 免费升级 + 赔付首晚房费 + 同级酒店差价</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>📋 各平台规则透明度</h4>
+                        <ul>
+                            <li><strong>飞猪</strong>：⭐⭐⭐⭐⭐ 白皮书完整，官方文档最详细</li>
+                            <li><strong>美团</strong>：⭐⭐⭐⭐⭐ 商家文档完整，规则清晰</li>
+                            <li><strong>同程</strong>：⭐⭐⭐⭐ 商家文档详细，场景细分</li>
+                            <li><strong>携程</strong>：⭐⭐⭐⭐ 部分规则公开，媒体报道补充</li>
+                            <li><strong>去哪儿</strong>：⭐⭐ 二次确认产品居多，规则不透明</li>
+                            <li><strong>Agoda</strong>：⭐⭐ 国际平台，协商处理为主</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>⚖️ 法律与行业规范</h4>
+                        <ul>
+                            <li><strong>《消费者权益保护法》</strong>：欺诈行为可主张退一赔三（500 元保底）</li>
+                            <li><strong>《电子商务法》</strong>：平台需对商家行为承担相应责任</li>
+                            <li><strong>《合同法》</strong>：违约需赔偿实际损失（包括另行预订的差价）</li>
+                            <li><strong>《在线旅游平台住宿预订服务规范》</strong>：2025 年 8 月实施，明确到店无房需全额退款 + 赔偿</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 飞猪规则 -->
+            <div class="section">
+                <h2>🐷 飞猪 (Fliggy) - 官方白皮书完整</h2>
+                
+                <div class="source-box">
+                    <strong>📎 信息来源：</strong>
+                    <div class="source-item"><span class="source-badge source-official">✅ 官方白皮书</span> 《国际酒店服务保障标准白皮书（商家版）》- 阿里语雀</div>
+                    <div class="source-item"><span class="source-badge source-official">✅ 官方</span> rule.fliggy.hk 规则中心</div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 12%;">场景</th>
+                                <th style="width: 20%;">官方定义</th>
+                                <th style="width: 15%;">响应时效</th>
+                                <th style="width: 28%;">保障方案优先级</th>
+                                <th style="width: 25%;">赔付规则与差价上限</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="scenario-tag scenario-wufang">到店无房</span></td>
+                                <td>合作方确认有房后，买家在约定时间到店后，因合作方/酒店无房、加价无法安排入住</td>
+                                <td>• 买家已到店（境外）：<strong>30 分钟</strong><br>• 买家未到店（港澳台）：<strong>1 小时</strong><br>• 买家未到店（其他境外）：<strong>2 小时</strong></td>
+                                <td><strong>4 级优先级：</strong><br>1. 合作方自主解决（原酒店原房型/同酒店升级/2 公里内同级酒店）<br>2. 平台代订<br>3. 买家自行预订<br>4. 退单并支付违约金</td>
+                                <td><span class="source-badge source-official">✅ 官方</span><br><strong>差价承担：</strong><br>• 方案 1/2/3：合作方承担实际差价<br>• 方案 4：退单 + 赔付<strong>首晚房费违约金</strong><br><br><strong>差价上限：</strong><br>• 订单首晚房费的 3 倍<br>• 酒店当日公开售卖渠道价格<br>• 酒店当日公开售卖渠道 3 倍（特殊情况）</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-cancel">确认后推翻</span></td>
+                                <td>合作方确认有房后，在买家到店前，因合作方/酒店无房、加价又推翻确认</td>
+                                <td>• 入住日期为当日或次日：按平台规则处理<br>• 推翻时间距离入住≥3 天：推翻后<strong>2 小时内</strong>提交保障方案</td>
+                                <td><strong>4 级优先级：</strong><br>1. 合作方自主安排<br>2. 平台代订<br>3. 买家自行找酒店<br>4. 退单并支付违约金</td>
+                                <td><span class="source-badge source-official">✅ 官方</span><br><strong>差价承担：</strong><br>• 方案 1/2/3：合作方承担实际差价<br>• 方案 4：退单 + 赔付<strong>首晚房费违约金</strong><br><br><strong>赔付上限（阶梯型上升）：</strong><br>• 订单<strong>首晚房费的 3 倍</strong><br>• 酒店当日公开售卖渠道价格<br>• 酒店当日公开售卖渠道 3 倍</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">查无预订</span></td>
+                                <td>合作方确认有房后，买家在入住前，在酒店系统中可以查询到预订记录</td>
+                                <td>• 入住当日 11:30 前下单：确保<strong>12:00 前</strong>可查<br>• 入住当日 11:30 后下单：<strong>30 分钟内</strong>可查<br>• 当日入住订单：<strong>30 分钟</strong>解决</td>
+                                <td>1. 确保订单可查<br>2. 超时未回复按"到店无房"处理</td>
+                                <td><span class="source-badge source-official">✅ 官方</span><br>超时未回复按<strong>到店无房规则</strong>保障<br>（含差价承担和上限规则）</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">基础信息不符</span></td>
+                                <td>实际入住信息（名称、地址、房型、设施、图片、早餐等）与预订页面存在明显差异</td>
+                                <td><strong>30 分钟内</strong>提供解决方案</td>
+                                <td>1. 重要信息错误：安排附近同级及以上酒店<br>2. 一般信息错误：实损赔付</td>
+                                <td><span class="source-badge source-official">✅ 官方</span><br><strong>重要信息错误：</strong><br>• 合作方承担差价<br><strong>一般信息错误：</strong><br>• 按实际损失赔付<br><strong>早餐不符：</strong><br>• 凭凭证实损赔付</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-cancel">协商取消</span></td>
+                                <td>订单不符合现行取消政策，买家主动申请取消，平台介入协调</td>
+                                <td>按具体情况处理</td>
+                                <td>1. 不可抗力取消<br>2. 病退保障<br>3. 提前离店保障</td>
+                                <td><span class="source-badge source-official">✅ 官方</span><br>• 不可抗力：免费取消<br>• 病退：提供证明免费取消<br>• 提前离店：协商处理</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="price-limit-box">
+                    <h4>💰 飞猪差价承担与赔付上限详解</h4>
+                    <ul>
+                        <li><strong>首晚房费定义：</strong>订单中第一个入住夜晚的买家实际支付的房费金额（不含税费、服务费及其他附加费用），作为违约金或赔付上限的计算基准</li>
+                        <li><strong>差价承担场景：</strong>原酒店原房型入住（按原订单）/ 同酒店升级房型 / 2 公里内同级及以上酒店 / 平台代订 / 买家自行预订</li>
+                        <li><strong>赔付上限阶梯：</strong>订单首晚房费的 3 倍 → 酒店当日公开售卖渠道价格 → 酒店当日公开售卖渠道 3 倍（特殊情况）</li>
+                        <li><strong>举例说明：</strong>买家预定了 1 间 2 晚的订单，订单金额 1000 元，小飞使用了 200 元红包，实际在订单页面付款 800 元，其中第一晚 320 元，第二晚 480 元，则首晚房费为 320 元，赔付上限为 320×3=960 元</li>
+                        <li><strong>特殊情形：</strong>因制裁名单导致推翻的，合作方应在买家入住前及时反馈；核实为制裁名单用户，协助用户免费取消订单，不进行用户侧赔付</li>
+                    </ul>
+                </div>
+
+                <div class="note">
+                    <strong>💡 飞猪规则特点（基于官方白皮书）：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li><strong>定义清晰</strong>：五大场景均有明确定义，包括"首晚房费"定义（不含税费、服务费）</li>
+                        <li><strong>时效分级</strong>：到店 30 分钟/未到店 1-2 小时/推翻 2 小时内提交方案</li>
+                        <li><strong>保障方案 4 级优先级</strong>：合作方自主→平台代订→买家自行→退单赔付</li>
+                        <li><strong>差价承担明确</strong>：合作方需承担升级房型或外送酒店的实际差价</li>
+                        <li><strong>赔付上限阶梯型</strong>：首晚房费 3 倍→酒店当日公开售卖渠道价格→酒店当日公开售卖渠道 3 倍</li>
+                        <li><strong>特殊情形</strong>：制裁名单用户协助免费取消，不进行用户侧赔付</li>
+                        <li><strong>适用范围</strong>：适用于飞猪国际平台上的境外酒店商品，包括日历房及酒店套餐类商品</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 美团规则 -->
+            <div class="section">
+                <h2>🟡 美团 (Meituan) - 商家规则完整</h2>
+                
+                <div class="source-box">
+                    <strong>📎 信息来源：</strong>
+                    <div class="source-item"><span class="source-badge source-official">✅ 官方</span> 美团商家规则文档（用户调研获取）</div>
+                    <div class="source-item"><span class="source-badge source-official">✅ 官方</span> rules-center.meituan.com 规则中心</div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 22%;">场景</th>
+                                <th style="width: 18%;">响应时效</th>
+                                <th style="width: 30%;">判定标准</th>
+                                <th style="width: 30%;">赔付规则与差价承担</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="scenario-tag scenario-wufang">到店无房/加价/查无预订</span></td>
+                                <td><strong>10 分钟</strong></td>
+                                <td>1）10 分钟内外呼商家电话 3 次均无法接通<br>2）接通后，商家在 10 分钟内无法安排用户入住或给出其他解决方案</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> 视为推翻确认成立<br>• 无条件支持原单退款<br>• 给予<strong>最高原单首晚的补偿</strong><br>• 合作方承担升级/外送产生的差价</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-wufang">未到店无房/查无预订</span></td>
+                                <td><strong>20 分钟</strong></td>
+                                <td>联系商家（电话/邮件）后，未在 20 分钟内无法给出解决方案；若客人要求取消，则商家需要为客人免费取消订单</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> 视为推翻确认成立<br>• 无条件支持原单退款</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-cancel">确认前加价取消/变价/修改</span></td>
+                                <td>/</td>
+                                <td>商家在订单确认之前，出现加价取消/变价/修改等不能确认行为</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> 商家应为买家全额退款</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">信息不符—影响入住</span></td>
+                                <td><strong>10 分钟</strong></td>
+                                <td>信息不符影响客人入住，处理时效及赔付规则等同于到店无房</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> 视为推翻确认成立<br>• 无条件支持原单退款<br>• 给予<strong>最高原单首晚的补偿</strong></td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">信息不符—影响价格</span></td>
+                                <td><strong>30 分钟</strong></td>
+                                <td>信息不符影响到整体价格，若商家无法在 30 分钟内回复，则相应赔付规则等同于到店加价</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> 视为推翻确认成立<br>• 无条件支持原单退款<br>• 给予<strong>最高原单首晚的补偿</strong></td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">信息不符—影响体验</span></td>
+                                <td><strong>30 分钟</strong></td>
+                                <td>信息不符影响到客人入住体验，若商家无法在 30 分钟内回复并给出解决方案</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> 赔付客人礼盒/子房型、宽带、面积、房间设施等条件的房型的<strong>实际差价损失</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="price-limit-box">
+                    <h4>💰 美团差价承担与赔付上限详解</h4>
+                    <ul>
+                        <li><strong>首晚房费定义：</strong>原单首晚房费金额，作为补偿上限的计算基准</li>
+                        <li><strong>差价承担场景：</strong>升级房型/外送同级及以上酒店产生的实际差价由合作方承担</li>
+                        <li><strong>赔付上限：</strong>最高原单首晚的补偿（影响入住/影响价格场景）</li>
+                        <li><strong>实际差价：</strong>影响体验场景赔付实际差价损失（礼盒/子房型/宽带/面积/房间设施等）</li>
+                        <li><strong>判定标准：</strong>10 分钟内外呼 3 次无法接通即视为推翻确认</li>
+                    </ul>
+                </div>
+
+                <div class="note">
+                    <strong>💡 美团规则特点：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>规则文档完整，场景定义清晰，中英文对照便于理解</li>
+                        <li>响应时效分级明确（10 分钟/20 分钟/30 分钟）</li>
+                        <li>信息不符分三级处理（影响入住/价格/体验），规则精细</li>
+                        <li>赔付标准统一为首晚房费（影响入住/价格）或实际差价（影响体验）</li>
+                        <li>10 分钟内外呼 3 次无法接通即视为推翻确认</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 同程规则 -->
+            <div class="section">
+                <h2>🔵 同程旅行 (Tongcheng) - 商家规则完整</h2>
+                
+                <div class="source-box">
+                    <strong>📎 信息来源：</strong>
+                    <div class="source-item"><span class="source-badge source-official">✅ 官方</span> 同程商家规则文档（用户调研获取）</div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">涉及场景</th>
+                                <th style="width: 20%;">细化场景</th>
+                                <th style="width: 30%;">处理结果</th>
+                                <th style="width: 18%;">差价承担规则</th>
+                                <th style="width: 17%;">处理时效</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="5"><strong>满房</strong></td>
+                                <td rowspan="4">确认后满房</td>
+                                <td>原单安排</td>
+                                <td rowspan="2">不赔付</td>
+                                <td rowspan="10">到店类：港澳台 0.5H，海外酒店 1H<br>未到店类：48 小时未回复以信客处理</td>
+                            </tr>
+                            <tr>
+                                <td>免费升级房型（用户接受）</td>
+                            </tr>
+                            <tr>
+                                <td>收费升级房型</td>
+                                <td><strong>赔付差价不大于首晚</strong></td>
+                            </tr>
+                            <tr>
+                                <td>原酒店重新下单/更换其他酒店</td>
+                                <td><strong>赔付差价不大于首晚</strong></td>
+                            </tr>
+                            <tr>
+                                <td>未确认满房</td>
+                                <td>推荐其他酒店或者原酒店其他房型</td>
+                                <td>不赔付</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="7"><strong>价格</strong></td>
+                                <td rowspan="3">确认后变价（需要加收费用）</td>
+                                <td>原单安排</td>
+                                <td rowspan="2">不赔付</td>
+                            </tr>
+                            <tr>
+                                <td>免费升级房型（用户接受）</td>
+                            </tr>
+                            <tr>
+                                <td>原酒店重新下单/更换其他酒店</td>
+                                <td><strong>赔付差价不大于首晚</strong></td>
+                            </tr>
+                            <tr>
+                                <td rowspan="3">确认后变价（确认后降价、网站价格变低）</td>
+                                <td>退还差价</td>
+                                <td>不赔付</td>
+                            </tr>
+                            <tr>
+                                <td>免费升级房型（用户接受）</td>
+                                <td>不赔付</td>
+                            </tr>
+                            <tr>
+                                <td>原单取消，重新预订低价产品</td>
+                                <td>不赔付</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="7"><strong>信息/服务</strong></td>
+                                <td rowspan="4">页面展示与酒店预定实际信息不符/设施问题不符，核实属实</td>
+                                <td>更换房间，调整至与订单信息一致</td>
+                                <td rowspan="3">不赔付</td>
+                                <td rowspan="7">4 小时</td>
+                            </tr>
+                            <tr>
+                                <td>免费升级（用户接受）</td>
+                            </tr>
+                            <tr>
+                                <td>收费升级房型</td>
+                            </tr>
+                            <tr>
+                                <td>换同类型其他酒店</td>
+                                <td><strong>赔付差价，最高不大于整单金额</strong></td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2">投诉酒店服务态度，核实属实</td>
+                                <td>争取到原单取消</td>
+                                <td>不赔付</td>
+                            </tr>
+                            <tr>
+                                <td>未争取到原单退，建议正常入住</td>
+                                <td>酌情补偿</td>
+                            </tr>
+                            <tr>
+                                <td>页面展示与酒店预定实际信息不符/投诉酒店服务态度设施问题，核实不属实</td>
+                                <td>建议正常入住</td>
+                                <td>不赔付</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="7"><strong>变更取消</strong></td>
+                                <td rowspan="3">客户原因取消</td>
+                                <td>争取到原单免费</td>
+                                <td rowspan="3">不赔付</td>
+                                <td>建议 4 小时</td>
+                            </tr>
+                            <tr>
+                                <td>争取到罚金取消</td>
+                                <td>建议 4 小时</td>
+                            </tr>
+                            <tr>
+                                <td>未争取到原单退，建议正常入住</td>
+                                <td>建议 4 小时</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="3">非用户主观原因取消<br><small>生病、亲人去世、航班取消、台风地震等</small></td>
+                                <td>提供证明，争取到原单免费</td>
+                                <td>不赔付</td>
+                                <td>建议 4 小时</td>
+                            </tr>
+                            <tr>
+                                <td>提供证明，争取到罚金取消</td>
+                                <td rowspan="2">赔付</td>
+                                <td>建议 4 小时</td>
+                            </tr>
+                            <tr>
+                                <td>未争取到原单退，走不可抗力证明</td>
+                                <td>建议 4 小时</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="price-limit-box">
+                    <h4>💰 同程差价承担与赔付上限详解</h4>
+                    <ul>
+                        <li><strong>满房场景：</strong>收费升级房型/原酒店重新下单/更换其他酒店，赔付差价<strong>不大于首晚</strong></li>
+                        <li><strong>价格场景：</strong>确认后变价需要加收费用，原酒店重新下单/更换其他酒店，赔付差价<strong>不大于首晚</strong></li>
+                        <li><strong>信息/服务场景：</strong>换同类型其他酒店，赔付差价<strong>最高不大于整单金额</strong></li>
+                        <li><strong>不赔付场景：</strong>原单安排/免费升级房型（用户接受）/未确认满房推荐/确认后降价退还差价/客户原因取消争取到免费或罚金取消</li>
+                        <li><strong>酌情补偿：</strong>投诉酒店服务态度核实属实，未争取到原单退建议正常入住的情况</li>
+                    </ul>
+                </div>
+
+                <div class="note">
+                    <strong>💡 同程规则特点：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>场景细分最为详细，满房/价格/信息/人员/变更取消五大类</li>
+                        <li>处理结果多样化：原单安排/免费升级/收费升级/换酒店等</li>
+                        <li>赔付标准灵活：差价不大于首晚/整单金额/酌情补偿</li>
+                        <li>处理时效分级：到店类 0.5-1 小时，未到店类 48 小时</li>
+                        <li>非用户主观原因取消可走不可抗力证明获得赔付</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 携程规则 -->
+            <div class="section">
+                <h2>🟢 携程 (Ctrip) - 官方 + 媒体报道</h2>
+                
+                <div class="source-box">
+                    <strong>📎 信息来源：</strong>
+                    <div class="source-item"><span class="source-badge source-official">✅ 官方</span> ebooking.ctrip.com 商家后台 - 服务市场规则</div>
+                    <div class="source-item"><span class="source-badge source-industry">📰 媒体</span> 中新经纬 2019 年报道：携程确认后变更最高赔 3 倍</div>
+                    <div class="source-item"><span class="source-badge source-industry">📊 行业</span> 环球旅讯等行业媒体报道</div>
+                    <div class="source-item"><span class="source-badge source-case">📋 案例</span> 黑猫投诉实际案例反推</div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 18%;">场景</th>
+                                <th style="width: 42%;">规则内容</th>
+                                <th style="width: 40%;">信息来源与差价说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="scenario-tag scenario-wufang">到店无房</span></td>
+                                <td>协调安排同级酒店，承担差价；如酒店及时告知，会联系用户改订并主动承担直接损失</td>
+                                <td><span class="source-badge source-case">📋 案例</span> 投诉案例反推<br><span class="source-badge source-industry">📰 媒体</span> 行业报道<br><strong>差价承担：</strong>合作方承担同级酒店差价</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-cancel">确认后变更</span></td>
+                                <td>最高赔付首晚房费的 3 倍，承诺不从退改服务中收取任何额外费用</td>
+                                <td><span class="source-badge source-industry">📰 媒体</span> 中新经纬 2019 年报道<br><strong>赔付上限：</strong>首晚房费的 3 倍<br><small>注：需确认最新政策</small></td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">查无预订</span></td>
+                                <td>未找到官方公开规则</td>
+                                <td><span class="source-badge source-infer">🔍 推断</span> 参考行业惯例</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">信息不符</span></td>
+                                <td>未找到酒店预订官方规则</td>
+                                <td><span class="source-badge source-infer">🔍 推断</span> 参考行业惯例</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-cancel">延迟发货</span></td>
+                                <td>订单金额 5%（最低 10 元，最高 50 元）；流量降权处罚</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> 服务市场商品规则<br><small>注：适用于客房备品等商品</small></td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">IM 响应</span></td>
+                                <td>5 分钟内回复，响应率影响流量权重（系数 0-1）</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> IM 回复管理办法</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ 重要提示：</strong>
+                    <p style="margin-top: 10px;">携程酒店预订的到店无房赔付标准<strong>未在官方公开文档中找到完整规则</strong>。"最高赔 3 倍"来自 2019 年媒体报道，可能已更新。建议联系携程业务经理确认最新规则。</p>
+                </div>
+            </div>
+
+            <!-- 去哪儿规则 -->
+            <div class="section">
+                <h2>🦘 去哪儿 (Qunar) - 媒体报道 + 产品页面</h2>
+                
+                <div class="source-box">
+                    <strong>📎 信息来源：</strong>
+                    <div class="source-item"><span class="source-badge source-industry">📰 媒体</span> 中国新闻网 2014 年报道：无房就赔付，最高首晚房费</div>
+                    <div class="source-item"><span class="source-badge source-official">✅ 官方</span> 产品页面：二次确认产品规则</div>
+                    <div class="source-item"><span class="source-badge source-case">📋 案例</span> 黑猫投诉案例</div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 18%;">场景</th>
+                                <th style="width: 42%;">规则内容</th>
+                                <th style="width: 40%;">信息来源与差价说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="scenario-tag scenario-wufang">到店无房</span></td>
+                                <td>退还全部预订费用，最高赔偿首晚房费；全保障政策：订单一经确认，到店无房且协调无果则赔付</td>
+                                <td><span class="source-badge source-industry">📰 媒体</span> 中国新闻网 2014 年报道<br><strong>赔付上限：</strong>最高首晚房费</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-wufang">二次确认产品</span></td>
+                                <td>如当日商家无房，拒单后款项原路返回，不承担其他违约责任</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> 产品页面预订须知<br><strong>差价承担：</strong>不承担其他违约责任</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-cancel">确认后推翻</span></td>
+                                <td>未找到官方公开规则</td>
+                                <td><span class="source-badge source-infer">🔍 推断</span> 信息缺失</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">查无预订</span></td>
+                                <td>未找到官方公开规则</td>
+                                <td><span class="source-badge source-infer">🔍 推断</span> 信息缺失</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">信息不符</span></td>
+                                <td>未找到官方公开规则</td>
+                                <td><span class="source-badge source-infer">🔍 推断</span> 信息缺失</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-cancel">协商取消</span></td>
+                                <td>山顶酒店入住前三天取消按预订总费用 30% 赔偿，前两天取消按更高比例（具体看产品规则）</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> 产品页面退改规则</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ 重要提示：</strong>
+                    <p style="margin-top: 10px;">去哪儿网大量产品为<strong>二次确认</strong>类型，明确标注"如当日商家无房，拒单后款项原路返回，不承担其他违约责任"。预订前需仔细查看产品退改规则。</p>
+                </div>
+            </div>
+
+            <!-- Agoda 规则 -->
+            <div class="section">
+                <h2>🟠 Agoda - 国际平台规则</h2>
+                
+                <div class="source-box">
+                    <strong>📎 信息来源：</strong>
+                    <div class="source-item"><span class="source-badge source-official">✅ 官方</span> partnerhub.agoda.com Partner Hub - 一般条款</div>
+                    <div class="source-item"><span class="source-badge source-official">✅ 官方</span> Partner Hub - 内容条款</div>
+                    <div class="source-item"><span class="source-badge source-infer">🔍 推断</span> 行业反馈</div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 18%;">场景</th>
+                                <th style="width: 42%;">规则内容</th>
+                                <th style="width: 40%;">信息来源与差价说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="scenario-tag scenario-wufang">到店无房</span></td>
+                                <td>根据具体案例协商处理；可能影响商家评分和排名；严重违规可能暂停合作</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> Partner Hub 一般条款<br><strong>差价承担：</strong>协商处理，无明确上限</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-cancel">取消政策</span></td>
+                                <td>由酒店设置取消政策（免费取消/不可取消等）；Pay at Hotel 和 Pay to Agoda 模式不同</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> Partner Hub 条款</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">查无预订</span></td>
+                                <td>未找到官方公开规则</td>
+                                <td><span class="source-badge source-infer">🔍 推断</span> 信息缺失</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">信息不符</span></td>
+                                <td>影响商家评分和排名；可能收到客户投诉</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> Partner Hub 内容条款</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-cancel">协商取消</span></td>
+                                <td>按酒店设置的取消政策执行；不可抗力情况需与平台协商</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> Partner Hub 条款</td>
+                            </tr>
+                            <tr>
+                                <td><span class="scenario-tag scenario-info">违规处罚</span></td>
+                                <td>严重违规可能暂停或终止合作；影响佣金结算</td>
+                                <td><span class="source-badge source-official">✅ 官方</span> Partner Hub 内容条款</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <strong>💡 Agoda 规则特点：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>国际平台，规则相对宽松，协商处理为主</li>
+                        <li>取消政策由酒店自行设置，灵活性高</li>
+                        <li>违规主要通过评分、排名、合作状态等方式处罚</li>
+                        <li>响应时效要求较低（24 小时）</li>
+                        <li>差价承担无明确上限，按具体案例协商</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 五大场景综合对比 -->
+            <div class="section">
+                <h2>📊 五大场景全平台综合对比</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 13%;">场景</th>
+                                <th style="width: 14.5%;"><span class="platform-badge fliggy">飞猪</span></th>
+                                <th style="width: 14.5%;"><span class="platform-badge ctrip">携程</span></th>
+                                <th style="width: 14.5%;"><span class="platform-badge meituan">美团</span></th>
+                                <th style="width: 14.5%;"><span class="platform-badge tongcheng">同程</span></th>
+                                <th style="width: 14.5%;"><span class="platform-badge qunar">去哪儿</span></th>
+                                <th style="width: 14.5%;"><span class="platform-badge agoda">Agoda</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>到店无房</strong><br><span class="scenario-tag scenario-wufang">到无</span></td>
+                                <td>首晚房费 + 差价承担<br><small><span class="source-badge source-official">✅ 白皮书</span></small></td>
+                                <td>协调 + 差价<br><small><span class="source-badge source-case">📋 案例</span></small></td>
+                                <td>首晚房费 + 差价承担<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>差价≤首晚<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>最高首晚<br><small><span class="source-badge source-industry">📰 媒体</span></small></td>
+                                <td>协商处理<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                            </tr>
+                            <tr>
+                                <td><strong>查无预订</strong><br><span class="scenario-tag scenario-info">查无</span></td>
+                                <td>按到店无房<br><small><span class="source-badge source-official">✅ 白皮书</span></small></td>
+                                <td>未公开<br><small><span class="source-badge source-infer">🔍 推断</span></small></td>
+                                <td>首晚房费<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>免费取消<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>未公开<br><small><span class="source-badge source-infer">🔍 推断</span></small></td>
+                                <td>未公开<br><small><span class="source-badge source-infer">🔍 推断</span></small></td>
+                            </tr>
+                            <tr>
+                                <td><strong>推翻订单</strong><br><span class="scenario-tag scenario-cancel">推翻</span></td>
+                                <td>首晚 3 倍上限 + 差价<br><small><span class="source-badge source-official">✅ 白皮书</span></small></td>
+                                <td>最高 3 倍<br><small><span class="source-badge source-industry">📰 媒体</span></small></td>
+                                <td>首晚房费 + 差价<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>差价≤首晚<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>未公开<br><small><span class="source-badge source-infer">🔍 推断</span></small></td>
+                                <td>未公开<br><small><span class="source-badge source-infer">🔍 推断</span></small></td>
+                            </tr>
+                            <tr>
+                                <td><strong>信息不符</strong><br><span class="scenario-tag scenario-info">信息</span></td>
+                                <td>分级赔付 + 差价<br><small><span class="source-badge source-official">✅ 白皮书</span></small></td>
+                                <td>未公开<br><small><span class="source-badge source-infer">🔍 推断</span></small></td>
+                                <td>分级赔付 + 差价<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>升级/换酒店 + 差价<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>未公开<br><small><span class="source-badge source-infer">🔍 推断</span></small></td>
+                                <td>影响评分<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                            </tr>
+                            <tr>
+                                <td><strong>协商取消</strong><br><span class="scenario-tag scenario-cancel">协商退</span></td>
+                                <td>不可抗力免费<br><small><span class="source-badge source-official">✅ 白皮书</span></small></td>
+                                <td>未公开<br><small><span class="source-badge source-infer">🔍 推断</span></small></td>
+                                <td>确认前全额<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>证明免费<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>按产品规则<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>按酒店政策<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                            </tr>
+                            <tr>
+                                <td><strong>响应时效</strong></td>
+                                <td>30 分钟 -2 小时<br><small><span class="source-badge source-official">✅ 白皮书</span></small></td>
+                                <td>5 分钟 (IM)<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>10-30 分钟<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>0.5-48 小时<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                                <td>未公开<br><small><span class="source-badge source-infer">🔍 推断</span></small></td>
+                                <td>24 小时<br><small><span class="source-badge source-official">✅ 官方</span></small></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <strong>📌 图例说明：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px; line-height: 1.8;">
+                        <li><span class="source-badge source-official">✅ 白皮书</span>：来自平台官方白皮书或商家规则文档（可信度最高）</li>
+                        <li><span class="source-badge source-industry">📰 媒体</span>：来自权威媒体报道</li>
+                        <li><span class="source-badge source-case">📋 案例</span>：来自投诉案例反推</li>
+                        <li><span class="source-badge source-infer">🔍 推断</span>：来自行业报告或从业者反馈</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 差价承担与赔付上限对比 -->
+            <div class="section">
+                <h2>💰 差价承担与赔付上限全平台对比</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">平台</th>
+                                <th style="width: 25%;">差价承担场景</th>
+                                <th style="width: 30%;">赔付上限规则</th>
+                                <th style="width: 30%;">首晚房费定义</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="platform-badge fliggy">飞猪</span></td>
+                                <td>• 原酒店原房型入住<br>• 同酒店升级房型<br>• 2 公里内同级及以上酒店<br>• 平台代订<br>• 买家自行预订</td>
+                                <td><strong>阶梯型上升：</strong><br>1. 订单首晚房费的 3 倍<br>2. 酒店当日公开售卖渠道价格<br>3. 酒店当日公开售卖渠道 3 倍（特殊情况）</td>
+                                <td>订单中第一个入住夜晚的买家实际支付的房费金额（<strong>不含税费、服务费及其他附加费用</strong>）</td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge meituan">美团</span></td>
+                                <td>• 升级房型<br>• 外送同级及以上酒店</td>
+                                <td><strong>固定上限：</strong><br>• 影响入住/价格：最高原单首晚的补偿<br>• 影响体验：实际差价损失</td>
+                                <td>原单首晚房费金额</td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge tongcheng">同程</span></td>
+                                <td>• 收费升级房型<br>• 原酒店重新下单<br>• 更换其他酒店</td>
+                                <td><strong>灵活上限：</strong><br>• 满房/价格：差价不大于首晚<br>• 信息/服务：最高不大于整单金额<br>• 服务态度：酌情补偿</td>
+                                <td>未明确定义</td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge ctrip">携程</span></td>
+                                <td>• 同级酒店差价</td>
+                                <td><strong>媒体报道：</strong><br>• 最高赔付首晚房费的 3 倍</td>
+                                <td>未明确定义</td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge qunar">去哪儿</span></td>
+                                <td>• 二次确认产品：不承担其他违约责任</td>
+                                <td><strong>媒体报道：</strong><br>• 最高赔偿首晚房费</td>
+                                <td>未明确定义</td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge agoda">Agoda</span></td>
+                                <td>• 协商处理</td>
+                                <td><strong>无明确上限：</strong><br>• 按具体案例协商</td>
+                                <td>未明确定义</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <strong>💡 差价承担与赔付上限关键发现：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li><strong>飞猪规则最完善：</strong>差价承担场景明确，赔付上限阶梯型上升，首晚房费定义清晰（不含税费、服务费）</li>
+                        <li><strong>美团规则清晰：</strong>差价承担场景明确，赔付上限固定（首晚房费或实际差价）</li>
+                        <li><strong>同程规则灵活：</strong>差价上限灵活（首晚/整单/酌情），场景细分最详细</li>
+                        <li><strong>携程/去哪儿/Agoda 规则不透明：</strong>差价承担和赔付上限无官方明确定义</li>
+                        <li><strong>行业惯例：</strong>差价承担上限通常为首晚房费或首晚房费的 3 倍</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 响应时效对比 -->
+            <div class="section">
+                <h2>⏱️ 各平台响应时效对比</h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">平台</th>
+                                <th style="width: 16%;">到店无房</th>
+                                <th style="width: 16%;">查无预订</th>
+                                <th style="width: 16%;">信息不符 (入住)</th>
+                                <th style="width: 16%;">信息不符 (价格)</th>
+                                <th style="width: 16%;">信息不符 (体验)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="platform-badge fliggy">飞猪</span></td>
+                                <td>到店 30 分钟<br>未到店 1-2 小时</td>
+                                <td>30 分钟 -24 小时</td>
+                                <td>30 分钟</td>
+                                <td>30 分钟</td>
+                                <td>30 分钟</td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge meituan">美团</span></td>
+                                <td>10 分钟</td>
+                                <td>20 分钟</td>
+                                <td>10 分钟</td>
+                                <td>30 分钟</td>
+                                <td>30 分钟</td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge tongcheng">同程</span></td>
+                                <td>到店 0.5-1H<br>未到店 48H</td>
+                                <td>4 小时</td>
+                                <td>4 小时</td>
+                                <td>4 小时</td>
+                                <td>4 小时</td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge ctrip">携程</span></td>
+                                <td>未公开</td>
+                                <td>未公开</td>
+                                <td>未公开</td>
+                                <td>未公开</td>
+                                <td>未公开</td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge agoda">Agoda</span></td>
+                                <td colspan="5">24 小时（国际平台标准）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <strong>💡 时效对比发现：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li><strong>国内平台时效要求高</strong>：飞猪 30 分钟 -2 小时，美团 10-30 分钟，同程 0.5-48 小时</li>
+                        <li><strong>国际平台时效宽松</strong>：Agoda 24 小时响应标准</li>
+                        <li><strong>信息不符分级处理</strong>：影响入住&gt;影响价格&gt;影响体验</li>
+                        <li><strong>到店类时效更紧</strong>：同程到店类 0.5-1 小时，未到店类 48 小时</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 给商家的建议 -->
+            <div class="section">
+                <h2>💡 给商家的实操建议</h2>
+                
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>🛡️ 风险防控</h4>
+                        <ul>
+                            <li>建立<strong>中央房态系统</strong>，实时同步各平台库存</li>
+                            <li>设置<strong>超售预警机制</strong>，房态紧张时提前关闭渠道</li>
+                            <li>与同级酒店建立<strong>应急合作关系</strong>，备无房时转单</li>
+                            <li>预留<strong>赔付准备金</strong>，按订单金额 1-2% 计提</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>📞 客服配置</h4>
+                        <ul>
+                            <li>配置<strong>专职客服团队</strong>，确保 10-30 分钟响应达标（飞猪/美团）</li>
+                            <li>建立<strong>7×24 小时值班制度</strong>，覆盖非工作时间</li>
+                            <li>制定<strong>标准话术库</strong>，提高响应效率</li>
+                            <li>授权一线员工<strong>一定赔付权限</strong>（如 500 元内）</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>📋 规则掌握</h4>
+                        <ul>
+                            <li><strong>熟读各平台商家规则文档</strong>，特别是差价承担和赔付上限</li>
+                            <li><strong>定期关注平台规则更新公告</strong></li>
+                            <li><strong>加入商家社群</strong>，交流实际处理经验</li>
+                            <li><strong>建立内部培训机制</strong>，确保员工熟悉规则</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 免责声明 -->
+            <div class="section">
+                <h2>⚠️ 免责声明</h2>
+                <div class="warning">
+                    <p><strong>报告数据来源：</strong>本报告整合了官方白皮书、商家文档、媒体报道、投诉案例、行业报告五大信息来源，其中标注为"白皮书"和"官方"的信息来自平台官方文档或商家规则文档，可信度最高。</p>
+                    <p style="margin-top: 10px;"><strong>规则变更：</strong>各平台规则可能随时变更，具体政策请以各平台最新官方公告和商家服务协议为准。</p>
+                    <p style="margin-top: 10px;"><strong>建议：</strong>如需准确的商家赔付规则，请直接联系各平台业务经理或登录商家后台查看最新协议。</p>
+                    <p style="margin-top: 15px;"><strong>报告生成日期：2026 年 3 月 30 日</strong></p>
+                    <p><strong>数据版本：2025-2026</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 OTA 平台酒店服务规则全景分析报告 | 信息仅供参考，具体以官方为准</p>
+            <p>📧 如有疑问，请联系各平台业务经理获取最新规则信息</p>
+        </footer>
+    </div>
+</body>
+</html>

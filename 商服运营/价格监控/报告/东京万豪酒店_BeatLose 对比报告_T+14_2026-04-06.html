@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东京万豪酒店价格对比报告 - T+14 (2026-04-06)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        h1 { font-size: 28px; margin-bottom: 10px; }
+        .subtitle { font-size: 16px; opacity: 0.9; }
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 30px 40px;
+            background: #f9f9fa;
+        }
+        .meta-item {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .meta-label { font-size: 13px; color: #86868b; margin-bottom: 5px; }
+        .meta-value { font-size: 18px; font-weight: 600; color: #1d1d1f; }
+        .section { padding: 30px 40px; border-bottom: 1px solid #e5e5e5; }
+        .section:last-child { border-bottom: none; }
+        h2 { font-size: 22px; color: #1d1d1f; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .price-card {
+            background: white;
+            border: 2px solid #e5e5e5;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 15px 0;
+            transition: all 0.3s;
+        }
+        .price-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .price-card.best {
+            border-color: #34c759;
+            background: linear-gradient(135deg, #f0fff4, #e6ffed);
+        }
+        .price-card.unavailable {
+            border-color: #ff3b30;
+            background: linear-gradient(135deg, #fff5f5, #ffe5e5);
+        }
+        .price-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .platform-name {
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .platform-icon { font-size: 24px; }
+        .price-amount {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        .price-amount.unavailable {
+            color: #ff3b30;
+            font-size: 24px;
+        }
+        .price-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e5e5e5;
+        }
+        .detail-item { text-align: center; }
+        .detail-label { font-size: 12px; color: #86868b; margin-bottom: 5px; }
+        .detail-value { font-size: 15px; font-weight: 600; color: #1d1d1f; }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #e5e5e5;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+        }
+        .comparison-table tr:nth-child(even) { background: #f9f9fa; }
+        .beat-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #34c759;
+            color: white;
+        }
+        .lose-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #ff3b30;
+            color: white;
+        }
+        .na-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #86868b;
+            color: white;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #f9f9fa, #fff);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .footer {
+            background: #1d1d1f;
+            color: white;
+            padding: 20px 40px;
+            text-align: center;
+            font-size: 13px;
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .container { border-radius: 12px; }
+            header { padding: 25px 20px; }
+            h1 { font-size: 22px; }
+            .section { padding: 20px; }
+            .price-amount { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏨 东京万豪酒店价格对比报告</h1>
+            <div class="subtitle">T+14 (2026 年 4 月 6 日 - 4 月 7 日) 实时比价</div>
+        </header>
+
+        <div class="meta-info">
+            <div class="meta-item">
+                <div class="meta-label">📅 入住日期</div>
+                <div class="meta-value">2026-04-06</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">📅 离店日期</div>
+                <div class="meta-value">2026-04-07</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">📍 酒店名称</div>
+                <div class="meta-value">东京万豪酒店</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">👥 入住人数</div>
+                <div class="meta-value">2 成人</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💰 各平台价格详情</h2>
+
+            <!-- Agoda -->
+            <div class="price-card best">
+                <div class="price-header">
+                    <div class="platform-name">
+                        <span class="platform-icon">🟢</span>
+                        Agoda
+                        <span class="beat-badge">✓ 唯一可售</span>
+                    </div>
+                    <div class="price-amount">¥7,023</div>
+                </div>
+                <div class="price-details">
+                    <div class="detail-item">
+                        <div class="detail-label">酒店评分</div>
+                        <div class="detail-value">8.1 棒棒哒</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">点评数量</div>
+                        <div class="detail-value">247 条</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">酒店星级</div>
+                        <div class="detail-value">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">取消政策</div>
+                        <div class="detail-value">免费取消</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 携程 -->
+            <div class="price-card unavailable">
+                <div class="price-header">
+                    <div class="platform-name">
+                        <span class="platform-icon">🔶</span>
+                        携程 (Ctrip)
+                        <span class="na-badge">✗ 不可预订</span>
+                    </div>
+                    <div class="price-amount unavailable">不接受预订</div>
+                </div>
+                <div class="price-details">
+                    <div class="detail-item">
+                        <div class="detail-label">状态</div>
+                        <div class="detail-value" style="color: #ff3b30;">本酒店目前不接受预订</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">建议</div>
+                        <div class="detail-value">查看其他酒店</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 飞猪 -->
+            <div class="price-card unavailable">
+                <div class="price-header">
+                    <div class="platform-name">
+                        <span class="platform-icon">🔶</span>
+                        飞猪 (Fliggy)
+                        <span class="na-badge">✗ 无可售房型</span>
+                    </div>
+                    <div class="price-amount unavailable">暂无可售房型</div>
+                </div>
+                <div class="price-details">
+                    <div class="detail-item">
+                        <div class="detail-label">状态</div>
+                        <div class="detail-value" style="color: #ff3b30;">此酒店暂时没有可售房型</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">建议</div>
+                        <div class="detail-value">返回重新搜索其他酒店</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📊 Beat/Lose 对比分析</h2>
+            
+            <div class="summary-box">
+                <h3>🏆 飞猪对比分析</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>对比维度</th>
+                            <th>飞猪 vs Agoda</th>
+                            <th>飞猪 vs 携程</th>
+                            <th>综合结论</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>价格竞争力</strong></td>
+                            <td><span class="na-badge">N/A</span></td>
+                            <td><span class="na-badge">N/A</span></td>
+                            <td>飞猪无价格，无法对比</td>
+                        </tr>
+                        <tr>
+                            <td><strong>房态可用性</strong></td>
+                            <td><span class="lose-badge">Lose</span></td>
+                            <td><span class="na-badge">Match</span></td>
+                            <td>飞猪和携程都不可订，Agoda 胜出</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Beat 率</strong></td>
+                            <td colspan="2" style="text-align: center;"><strong>0%</strong> (0/2)</td>
+                            <td>飞猪无价格优势</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lose 率</strong></td>
+                            <td colspan="2" style="text-align: center;"><strong>50%</strong> (1/2)</td>
+                            <td>房态劣势</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-box">
+                <h3>📈 平台综合对比</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>价格 (T+14)</th>
+                            <th>房态</th>
+                            <th>评分</th>
+                            <th>竞争力</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: linear-gradient(135deg, #f0fff4, #e6ffed);">
+                            <td><strong>🟢 Agoda</strong></td>
+                            <td><strong>¥7,023</strong></td>
+                            <td><span style="color: #34c759;">✓ 可售</span></td>
+                            <td>8.1 (247 条)</td>
+                            <td><span class="beat-badge">最佳选择</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>🔶 携程</strong></td>
+                            <td>N/A</td>
+                            <td><span style="color: #ff3b30;">✗ 不接受预订</span></td>
+                            <td>-</td>
+                            <td><span class="na-badge">不可用</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>🔶 飞猪</strong></td>
+                            <td>N/A</td>
+                            <td><span style="color: #ff3b30;">✗ 无房型</span></td>
+                            <td>0.0 (0 条)</td>
+                            <td><span class="na-badge">不可用</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💡 分析结论与建议</h2>
+            
+            <div class="summary-box">
+                <h3>🎯 核心发现</h3>
+                <ul style="padding-left: 20px; line-height: 2;">
+                    <li><strong>Agoda 是唯一可售平台：</strong> T+14 (4 月 6 日) 只有 Agoda 提供预订，价格为 <strong>¥7,023</strong></li>
+                    <li><strong>携程和飞猪均不可用：</strong> 携程显示"不接受预订"，飞猪显示"无房型"</li>
+                    <li><strong>飞猪竞争力分析：</strong> Beat 率 0%，Lose 率 50%（房态劣势）</li>
+                    <li><strong>价格基准：</strong> Agoda ¥7,023 成为唯一参考价格</li>
+                </ul>
+            </div>
+
+            <div class="summary-box">
+                <h3>📋 运营建议</h3>
+                <ul style="padding-left: 20px; line-height: 2;">
+                    <li><strong>对于用户：</strong> 建议通过 Agoda 预订，是唯一可用渠道</li>
+                    <li><strong>对于飞猪：</strong> 需要补充该酒店库存，当前无法提供预订服务</li>
+                    <li><strong>对于携程：</strong> 需要确认酒店合作关系，当前状态异常</li>
+                    <li><strong>价格策略：</strong> Agoda ¥7,023 可作为市场参考价</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>报告生成时间:</strong> 2026-03-23 20:54 | <strong>数据来源:</strong> Agoda/携程/飞猪实时抓取</p>
+            <p><strong>监控酒店:</strong> 东京万豪酒店 (Tokyo Marriott Hotel) | <strong>入住日期:</strong> T+14 (2026-04-06)</p>
+            <p style="margin-top: 10px; font-size: 12px; opacity: 0.8;">
+                注：价格实时变动，以实际预订页面为准 | 房态信息截至报告生成时间
+            </p>
+        </div>
+    </div>
+</body>
+</html>

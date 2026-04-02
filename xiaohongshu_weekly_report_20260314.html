@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小红书飞猪国际酒店舆情周报</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #ff2442 0%, #ff6b81 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .header .period {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .header .generated {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 20px;
+            color: #ff2442;
+            border-left: 4px solid #ff2442;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .alert-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .alert-box.warning {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        .alert-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        .alert-box.warning h3 {
+            color: #721c24;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #ff2442;
+        }
+        .stat-card .label {
+            color: #666;
+            margin-top: 5px;
+        }
+        .category-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .category-table th,
+        .category-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .category-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+        .category-table tr:hover {
+            background: #f8f9fa;
+        }
+        .tag {
+            display: inline-block;
+            background: #ffeef0;
+            color: #ff2442;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin: 3px;
+        }
+        .keyword-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .recommendation {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        .recommendation h4 {
+            color: #2e7d32;
+            margin-bottom: 8px;
+        }
+        .note-list {
+            list-style: none;
+        }
+        .note-list li {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .note-list li:last-child {
+            border-bottom: none;
+        }
+        .note-meta {
+            font-size: 13px;
+            color: #999;
+            margin-top: 8px;
+        }
+        .chart-placeholder {
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            color: #999;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+        .progress-bar {
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff2442, #ff6b81);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-badge.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .status-badge.limited {
+            background: #fff3cd;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 小红书飞猪国际酒店舆情周报</h1>
+            <div class="period">统计周期：2026 年 3 月 7 日 - 2026 年 3 月 13 日</div>
+            <div class="generated">报告生成时间：2026 年 3 月 14 日 10:00 (Asia/Shanghai)</div>
+        </div>
+
+        <div class="content">
+            <!-- 访问限制说明 -->
+            <div class="alert-box warning">
+                <h3>⚠️ 数据访问限制说明</h3>
+                <p><strong>重要：</strong>本报告生成过程中遇到以下技术限制：</p>
+                <ul style="margin-top: 10px; margin-left: 20px;">
+                    <li>小红书网站要求用户登录后才能查看搜索结果和笔记详情</li>
+                    <li>未登录状态下无法获取笔记的完整内容、点赞数、评论数等关键数据</li>
+                    <li>Web 搜索 API (Brave) 未配置，无法通过搜索引擎获取索引内容</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>建议解决方案：</strong></p>
+                <ul style="margin-top: 5px; margin-left: 20px;">
+                    <li>配置小红书账号登录凭证用于自动化采集</li>
+                    <li>申请小红书官方 API 访问权限</li>
+                    <li>使用第三方舆情监测服务获取数据</li>
+                    <li>手动采集关键笔记信息后导入系统</li>
+                </ul>
+            </div>
+
+            <!-- 统计数据 -->
+            <div class="section">
+                <h2 class="section-title">📈 本周数据概览</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="number">--</div>
+                        <div class="label">新增笔记数量</div>
+                        <div class="note-meta">因访问限制无法获取</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">--</div>
+                        <div class="label">总互动量 (赞 + 评)</div>
+                        <div class="note-meta">因访问限制无法获取</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">15</div>
+                        <div class="label">搜索关键词数量</div>
+                        <div class="note-meta">已尝试搜索</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">0</div>
+                        <div class="label">成功采集笔记</div>
+                        <div class="note-meta">登录限制导致</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 搜索关键词列表 -->
+            <div class="section">
+                <h2 class="section-title">🔍 搜索关键词执行情况</h2>
+                <table class="category-table">
+                    <thead>
+                        <tr>
+                            <th>优先级</th>
+                            <th>关键词</th>
+                            <th>搜索状态</th>
+                            <th>结果</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>飞猪国际酒店投诉</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>飞猪国际酒店</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>飞猪酒店 投诉</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>飞猪 酒店预订 问题</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>飞猪 取消订单</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>飞猪 退款</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>飞猪全球畅游</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>飞猪 代理 投诉</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>飞猪 客服 投诉</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>飞猪 海外酒店</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>飞猪 境外酒店</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>12</td>
+                            <td>飞猪 酒店 没确认</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td>飞猪 酒店 涨价</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>14</td>
+                            <td>飞猪 酒店 无法入住</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td>飞猪旅行 投诉</td>
+                            <td><span class="status-badge error">受限</span></td>
+                            <td>需登录查看</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 问题分类分析（模板） -->
+            <div class="section">
+                <h2 class="section-title">📋 问题分类分析（模板）</h2>
+                <p style="color: #666; margin-bottom: 20px;">以下为预期分析框架，待数据获取后填充具体内容：</p>
+                <table class="category-table">
+                    <thead>
+                        <tr>
+                            <th>问题类别</th>
+                            <th>笔记数量</th>
+                            <th>占比</th>
+                            <th>平均互动量</th>
+                            <th>热度趋势</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>📝 订单确认问题</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>💰 价格波动/涨价</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>🎧 客服推诿/响应慢</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>💸 退款问题</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>🏨 无法入住/到店无房</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>🔄 取消订单困难</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>👤 代理商问题</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div></td>
+                        </tr>
+                        <tr>
+                            <td>📍 其他问题</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td><div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 高频关键词（模板） -->
+            <div class="section">
+                <h2 class="section-title">🏷️ 高频关键词统计（模板）</h2>
+                <div class="keyword-cloud">
+                    <span class="tag">待数据填充</span>
+                </div>
+                <p style="color: #999; font-size: 14px; margin-top: 15px;">
+                    关键词频率分析需要获取笔记全文内容后进行词频统计
+                </p>
+            </div>
+
+            <!-- 热度趋势（模板） -->
+            <div class="section">
+                <h2 class="section-title">📉 热度趋势分析（模板）</h2>
+                <div class="chart-placeholder">
+                    <p>📊 互动量趋势图（点赞 + 评论）</p>
+                    <p style="font-size: 14px; margin-top: 10px;">需要获取每日笔记数据后生成</p>
+                </div>
+            </div>
+
+            <!-- 重点投诉摘要（模板） -->
+            <div class="section">
+                <h2 class="section-title">📌 重点投诉内容摘要（模板）</h2>
+                <ul class="note-list">
+                    <li>
+                        <strong>待填充 - 高热度投诉笔记 #1</strong>
+                        <div class="note-meta">作者：-- | 日期：-- | 点赞：-- | 评论：--</div>
+                    </li>
+                    <li>
+                        <strong>待填充 - 高热度投诉笔记 #2</strong>
+                        <div class="note-meta">作者：-- | 日期：-- | 点赞：-- | 评论：--</div>
+                    </li>
+                    <li>
+                        <strong>待填充 - 高热度投诉笔记 #3</strong>
+                        <div class="note-meta">作者：-- | 日期：-- | 点赞：-- | 评论：--</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 处理建议 -->
+            <div class="section">
+                <h2 class="section-title">💡 处理建议</h2>
+                
+                <div class="recommendation">
+                    <h4>🔧 技术改进建议</h4>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>配置小红书登录：</strong>在系统中配置小红书账号， enable 自动化采集完整数据</li>
+                        <li><strong>申请 API 权限：</strong>联系小红书官方申请开放平台 API 访问权限</li>
+                        <li><strong>使用第三方服务：</strong>考虑接入专业的舆情监测 SaaS 服务（如识微科技、鹰眼速读网等）</li>
+                        <li><strong>配置搜索 API：</strong>在 Gateway 配置 Brave Search API key，用于补充搜索</li>
+                    </ol>
+                </div>
+
+                <div class="recommendation">
+                    <h4>📋 业务流程建议</h4>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>建立人工采集流程：</strong>在自动化方案完善前，安排专人定期手动采集关键笔记</li>
+                        <li><strong>设置预警阈值：</strong>当某类投诉笔记数量超过阈值时，触发人工介入</li>
+                        <li><strong>建立响应机制：</strong>对高热度投诉笔记（点赞>1000 或评论>100）建立快速响应流程</li>
+                        <li><strong>跨平台监测：</strong>同时监测微博、抖音、黑猫投诉等其他平台的飞猪酒店相关投诉</li>
+                    </ol>
+                </div>
+
+                <div class="recommendation">
+                    <h4>📊 数据分析建议</h4>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>情感分析：</strong>对采集的笔记内容进行 NLP 情感分析，量化负面情绪比例</li>
+                        <li><strong>地域分析：</strong>统计投诉涉及的热门目的地，识别问题高发区域</li>
+                        <li><strong>时间分析：</strong>分析投诉发布的时间规律，识别高峰期</li>
+                        <li><strong>竞品对比：</strong>同步监测携程、美团等竞品的舆情，进行对比分析</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 下周工作计划 -->
+            <div class="section">
+                <h2 class="section-title">📅 下周工作计划</h2>
+                <table class="category-table">
+                    <thead>
+                        <tr>
+                            <th>任务</th>
+                            <th>优先级</th>
+                            <th>预期完成时间</th>
+                            <th>负责人</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>配置小红书账号登录凭证</td>
+                            <td><span class="tag" style="background: #ffebee; color: #c62828;">高</span></td>
+                            <td>2026-03-17</td>
+                            <td>待分配</td>
+                        </tr>
+                        <tr>
+                            <td>配置 Brave Search API</td>
+                            <td><span class="tag" style="background: #fff3e0; color: #e65100;">中</span></td>
+                            <td>2026-03-18</td>
+                            <td>待分配</td>
+                        </tr>
+                        <tr>
+                            <td>测试自动化采集流程</td>
+                            <td><span class="tag" style="background: #fff3e0; color: #e65100;">中</span></td>
+                            <td>2026-03-19</td>
+                            <td>待分配</td>
+                        </tr>
+                        <tr>
+                            <td>补充本周缺失数据</td>
+                            <td><span class="tag" style="background: #e8f5e9; color: #2e7d32;">低</span></td>
+                            <td>2026-03-20</td>
+                            <td>待分配</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📧 报告由 OpenClaw 自动化生成 | 如有疑问请联系系统管理员</p>
+            <p style="margin-top: 5px;">报告保存路径：/Users/liukun/.openclaw/workspace/xiaohongshu_weekly_report_20260314.html</p>
+        </div>
+    </div>
+</body>
+</html>

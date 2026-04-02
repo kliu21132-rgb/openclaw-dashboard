@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTA 平台商家服务规范对比分析报告</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        header .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        header .date {
+            margin-top: 20px;
+            font-size: 1em;
+            opacity: 0.7;
+            position: relative;
+            z-index: 1;
+        }
+        .meta-info {
+            background: linear-gradient(90deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px 40px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        .meta-info .item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1em;
+            color: #495057;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .meta-info .item .icon {
+            font-size: 1.3em;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 50px;
+        }
+        .section h2 {
+            font-size: 2em;
+            color: #1a1a2e;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section h2 .icon {
+            font-size: 1.2em;
+        }
+        .section h3 {
+            font-size: 1.5em;
+            color: #16213e;
+            margin: 35px 0 20px 0;
+            padding-left: 15px;
+            border-left: 5px solid #667eea;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.95em;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        th, td {
+            padding: 16px 14px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        tr:hover {
+            background: linear-gradient(90deg, #edf2f7 0%, #e2e8f0 100%);
+        }
+        .platform-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85em;
+            margin: 3px;
+        }
+        .fliggy { background: linear-gradient(135deg, #ff6b00 0%, #ff9500 100%); color: #fff; }
+        .meituan { background: linear-gradient(135deg, #ffd100 0%, #ffcc00 100%); color: #333; }
+        .tongcheng { background: linear-gradient(135deg, #00a8ff 0%, #0097e6 100%); color: #fff; }
+        .ctrip { background: linear-gradient(135deg, #287d7d 0%, #1e5f5f 100%); color: #fff; }
+        .qunar { background: linear-gradient(135deg, #00d2d3 0%, #00b5b6 100%); color: #fff; }
+        .agoda { background: linear-gradient(135deg, #f68b1f 0%, #e67e0e 100%); color: #fff; }
+        .highlight-diff {
+            background: linear-gradient(90deg, #fff3cd 0%, #ffeaa7 100%);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .good { color: #28a745; font-weight: 600; }
+        .medium { color: #ffc107; font-weight: 600; }
+        .strict { color: #dc3545; font-weight: 600; }
+        .note {
+            background: linear-gradient(90deg, #e7f3ff 0%, #d6eaff 100%);
+            border-left: 5px solid #2196f3;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.15);
+        }
+        .note strong {
+            color: #1976d2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .warning {
+            background: linear-gradient(90deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 5px solid #ffc107;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 12px 12px 0;
+            box-shadow: 0 2px 8px rgba(255, 193, 7, 0.15);
+        }
+        .warning strong {
+            color: #f57c00;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .summary-card {
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .summary-card h4 {
+            color: #667eea;
+            margin-bottom: 18px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .summary-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .summary-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .summary-card li:last-child {
+            border-bottom: none;
+        }
+        .summary-card li::before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .summary-card li.diff::before {
+            content: "⚠";
+            color: #ffc107;
+        }
+        .comparison-table {
+            overflow-x: auto;
+        }
+        .comparison-table table {
+            min-width: 1200px;
+        }
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            text-align: center;
+            padding: 35px;
+            font-size: 0.95em;
+        }
+        footer p {
+            opacity: 0.8;
+            margin: 8px 0;
+        }
+        .toc {
+            background: #f8f9fa;
+            padding: 25px 30px;
+            margin: 30px 0;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+        .toc h3 {
+            margin-top: 0;
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toc ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+        .toc li {
+            padding: 8px 0;
+        }
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+        .toc a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; }
+            th { background: #667eea !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .summary-card:hover { transform: none; }
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8em; }
+            .content { padding: 20px; }
+            table { font-size: 0.85em; }
+            th, td { padding: 10px 8px; }
+            .meta-info { flex-direction: column; align-items: center; }
+        }
+        .scenario-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 2px;
+        }
+        .scenario-wufang { background: #ffebee; color: #c62828; }
+        .scenario-price { background: #fff3e0; color: #e65100; }
+        .scenario-info { background: #e3f2fd; color: #1565c0; }
+        .scenario-cancel { background: #f3e5f5; color: #7b1fa2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏨 OTA 平台商家服务规范对比分析报告</h1>
+            <p class="subtitle">飞猪 · 美团 · 同程 · 携程 · 去哪儿 · Agoda</p>
+            <p class="date">📅 报告生成日期：2026 年 3 月 30 日</p>
+        </header>
+        
+        <div class="meta-info">
+            <div class="item"><span class="icon">📊</span> 对比维度：5 大核心模块</div>
+            <div class="item"><span class="icon">🏢</span> 覆盖平台：6 大主流 OTA</div>
+            <div class="item"><span class="icon">📋</span> 数据来源：官方文档 + 公开信息</div>
+            <div class="item"><span class="icon"></span> 适用范围：国际酒店商家</div>
+        </div>
+
+        <div class="content">
+            <!-- 目录 -->
+            <div class="toc">
+                <h3>📑 报告目录</h3>
+                <ul>
+                    <li><a href="#executive-summary">📋 执行摘要</a></li>
+                    <li><a href="#scenario-comparison">🎯 核心场景对比</a></li>
+                    <li><a href="#response-time">⏱️ 响应时效对比</a></li>
+                    <li><a href="#compensation-rules">💰 赔付规则对比</a></li>
+                    <li><a href="#platform-differences">🔍 平台差异总结</a></li>
+                    <li><a href="#recommendations">💡 商家应对建议</a></li>
+                </ul>
+            </div>
+
+            <!-- 执行摘要 -->
+            <div class="section" id="executive-summary">
+                <h2><span class="icon">📋</span> 执行摘要</h2>
+                <p style="margin-bottom: 20px; font-size: 1.1em; color: #555;">
+                    本报告对比分析了六大主流 OTA 平台（飞猪、美团、同程、携程、去哪儿、Agoda）在商家服务规范方面的核心差异，
+                    重点聚焦<strong>到店无房、查无预订、推翻订单、信息不符、协商退</strong>五大关键场景的服务标准和赔付规则。
+                </p>
+                
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>🎯 核心发现</h4>
+                        <ul>
+                            <li>各平台对<strong>到店无房</strong>的赔付标准差异显著，从首晚房费到 3 倍差价不等</li>
+                            <li><strong>响应时效</strong>要求从 10 分钟到 4 小时，国内平台普遍更严格</li>
+                            <li>飞猪采用<strong>保证金先行赔付</strong>机制，其他平台多为事后追责</li>
+                            <li>国际平台（Agoda）规则相对宽松，国内平台处罚力度更大</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>⚠️ 高风险场景</h4>
+                        <ul class="diff">
+                            <li><strong>到店无房</strong>：所有平台均视为严重违规，赔付成本最高</li>
+                            <li><strong>确认后退价</strong>：美团/同程要求差价赔付，携程可协商处理</li>
+                            <li><strong>信息不符</strong>：影响入住体验的赔付标准差异最大</li>
+                            <li><strong>协商取消</strong>：各平台对"不可抗力"认定标准不一</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>💡 关键建议</h4>
+                        <ul>
+                            <li>建立<strong>多平台房态同步机制</strong>，避免超售风险</li>
+                            <li>设置<strong>专职客服团队</strong>，确保响应时效达标</li>
+                            <li>完善<strong>应急预案</strong>，准备同级酒店合作资源</li>
+                            <li>定期<strong>培训前台员工</strong>，规范订单核销流程</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 核心场景对比 -->
+            <div class="section" id="scenario-comparison">
+                <h2><span class="icon">🎯</span> 核心场景服务标准对比</h2>
+                
+                <h3>1. 到店无房 (No Room After Arrival)</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">平台</th>
+                                <th style="width: 20%;">响应时效</th>
+                                <th style="width: 35%;">服务标准要求</th>
+                                <th style="width: 30%;">赔付规则</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="platform-badge fliggy">飞猪</span></td>
+                                <td>10 分钟内</td>
+                                <td>
+                                    <ul>
+                                        <li>10 分钟内外呼商家电话 3 次均无法接通视为违规</li>
+                                        <li>接通后 10 分钟内无法安排入住或给出解决方案</li>
+                                        <li>视为推翻确认成立</li>
+                                    </ul>
+                                </td>
+                                <td class="highlight-diff">
+                                    <ul>
+                                        <li>无条件支持原单退款</li>
+                                        <li><strong>给予最高原单首晚的补偿</strong></li>
+                                        <li>从保证金直接划扣</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge meituan">美团</span></td>
+                                <td>10 分钟</td>
+                                <td>
+                                    <ul>
+                                        <li>到店无房、到店加价、到店查无预订</li>
+                                        <li>停业装修转让、不接待美团用户</li>
+                                        <li>10 分钟内需给出解决方案</li>
+                                    </ul>
+                                </td>
+                                <td class="highlight-diff">
+                                    <ul>
+                                        <li>视为推翻确认成立</li>
+                                        <li><strong>无条件支持原单退款</strong></li>
+                                        <li><strong>给予最高原单首晚的补偿</strong></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge tongcheng">同程</span></td>
+                                <td>0.5 小时（港澳台）<br>1 小时（海外）</td>
+                                <td>
+                                    <ul>
+                                        <li>确认后满房：原单安排/免费升级/收费升级/原酒店重新下单</li>
+                                        <li>未确认满房：推荐其他酒店或原酒店其他房型</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>赔付差价不大于首晚</li>
+                                        <li>情感赔付（方案均无法实现时）</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge ctrip">携程</span></td>
+                                <td>10 分钟</td>
+                                <td>
+                                    <ul>
+                                        <li>延迟发货超过承诺时效但未超 72 小时</li>
+                                        <li>不发货：订单发生延迟发货后 72 小时外仍未发货</li>
+                                        <li>虚假发货：标记已发货但实际未交给物流</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li><strong>订单实付金额的 5% 作为赔偿金</strong></li>
+                                        <li>最低不少于 10 元，最高不超过 50 元</li>
+                                        <li>流量降权处罚</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge qunar">去哪儿</span></td>
+                                <td>未明确</td>
+                                <td>
+                                    <ul>
+                                        <li>订单一经确认，到店无房且协调无果</li>
+                                        <li>退还全部预订费用</li>
+                                    </ul>
+                                </td>
+                                <td class="highlight-diff">
+                                    <ul>
+                                        <li><strong>最高赔偿首晚房费</strong></li>
+                                        <li>部分情况可协商升级房型</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge agoda">Agoda</span></td>
+                                <td>24 小时内</td>
+                                <td>
+                                    <ul>
+                                        <li>商家需及时更新房态</li>
+                                        <li>超售需提前通知平台</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>根据具体案例协商</li>
+                                        <li>可能影响商家评分和排名</li>
+                                        <li>严重违规可能暂停合作</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>2. 查无预订 (No Reservation Record)</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">平台</th>
+                                <th style="width: 20%;">响应时效</th>
+                                <th style="width: 35%;">服务标准要求</th>
+                                <th style="width: 30%;">赔付规则</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="platform-badge fliggy">飞猪</span></td>
+                                <td>20 分钟</td>
+                                <td>
+                                    <ul>
+                                        <li>联系商家（电话/邮件）后，未在 20 分钟内无法给出解决方案</li>
+                                        <li>未到店查无预订，若客人要求取消，则商家需要为客人免费取消订单</li>
+                                        <li>若美团在通知商家后，其未在处理时间内回复，该订单可被视为推翻前确认</li>
+                                    </ul>
+                                </td>
+                                <td class="highlight-diff">
+                                    <ul>
+                                        <li>视为推翻确认成立</li>
+                                        <li><strong>无条件支持原单退款</strong></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge meituan">美团</span></td>
+                                <td>20 分钟</td>
+                                <td>
+                                    <ul>
+                                        <li>未到店无房、未到店查无预订</li>
+                                        <li>20 分钟内需给出解决方案</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>视为推翻确认成立</li>
+                                        <li>无条件支持原单退款</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge tongcheng">同程</span></td>
+                                <td>4 小时</td>
+                                <td>
+                                    <ul>
+                                        <li>页面展示与酒店预订实际信息不符</li>
+                                        <li>设施问题不符，核实属实</li>
+                                        <li>更换房间，调整至与订单信息一致</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>免费升级（用户接受）</li>
+                                        <li>收费升级房型</li>
+                                        <li>换同类型其他酒店</li>
+                                        <li>赔付差价，最高不大于整单金额</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge ctrip">携程</span></td>
+                                <td>5 分钟（IM 回复）</td>
+                                <td>
+                                    <ul>
+                                        <li>常规咨询（如订单查询、物流状态）：未在 5 分钟内回复</li>
+                                        <li>紧急问题（如退款、质量问题）：未在 5 分钟内回复</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>搜筛排流量降权处罚</li>
+                                        <li>响应及时率 90%-100%：系数 1</li>
+                                        <li>响应及时率 0-20%：系数 0</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>3. 推翻订单 (Reject Confirmed Order)</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">平台</th>
+                                <th style="width: 25%;">触发场景</th>
+                                <th style="width: 30%;">认定标准</th>
+                                <th style="width: 30%;">赔付规则</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="platform-badge fliggy">飞猪</span></td>
+                                <td>
+                                    <span class="scenario-tag scenario-wufang">到店无房</span>
+                                    <span class="scenario-tag scenario-price">到店加价</span>
+                                    <span class="scenario-tag scenario-cancel">无法安排</span>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>无法原单安排并无法提供任何解决方案</li>
+                                        <li>10 分钟内无法接通或无法安排</li>
+                                    </ul>
+                                </td>
+                                <td class="highlight-diff">
+                                    <ul>
+                                        <li>无条件支持原单退款</li>
+                                        <li><strong>给予最高原单首晚的补偿</strong></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge meituan">美团</span></td>
+                                <td>
+                                    <span class="scenario-tag scenario-wufang">到店无房</span>
+                                    <span class="scenario-tag scenario-price">价格变动</span>
+                                    <span class="scenario-tag scenario-info">信息不符</span>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>指无法原单安排并无法提供任何解决方案</li>
+                                        <li>商家无法在规定时间内回复并给出解决方案</li>
+                                    </ul>
+                                </td>
+                                <td class="highlight-diff">
+                                    <ul>
+                                        <li>无条件支持原单退款</li>
+                                        <li><strong>给予最高原单首晚的补偿</strong></li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge tongcheng">同程</span></td>
+                                <td>
+                                    <span class="scenario-tag scenario-wufang">满房</span>
+                                    <span class="scenario-tag scenario-price">变价</span>
+                                    <span class="scenario-tag scenario-cancel">取消</span>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>确认前变价：商家应为买家全额退款</li>
+                                        <li>确认后变价：需争取到原单退差价</li>
+                                        <li>以上方案均无法实现，客人不接受</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>确认前：全额退款</li>
+                                        <li>确认后：赔付差价（情感赔付）</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge ctrip">携程</span></td>
+                                <td>
+                                    <span class="scenario-tag scenario-cancel">商家取消</span>
+                                    <span class="scenario-tag scenario-wufang">超售</span>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>商家单方面取消已确认订单</li>
+                                        <li>因超售无法安排入住</li>
+                                        <li>拖欠应向携程支付的服务费</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>没收保证金</li>
+                                        <li>关闭商户、冻结账号</li>
+                                        <li>终止合作、要求赔偿金</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>4. 信息不符 (Information Inconsistency)</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">平台</th>
+                                <th style="width: 20%;">响应时效</th>
+                                <th style="width: 35%;">场景分类</th>
+                                <th style="width: 30%;">赔付规则</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="platform-badge fliggy">飞猪</span></td>
+                                <td>10-30 分钟</td>
+                                <td>
+                                    <ul>
+                                        <li><strong>影响入住</strong>（地址错误、装修等）：10 分钟</li>
+                                        <li><strong>影响价格</strong>（早餐费用等）：30 分钟</li>
+                                        <li><strong>影响体验</strong>（礼盒/子房型、宽带、面积等）：30 分钟</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>影响入住：同到店无房（首晚补偿）</li>
+                                        <li>影响价格：同到店加价（首晚补偿）</li>
+                                        <li>影响体验：赔付实际差价损失</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge meituan">美团</span></td>
+                                <td>10-30 分钟</td>
+                                <td>
+                                    <ul>
+                                        <li>实际与页面不符——影响客人入住：10 分钟</li>
+                                        <li>实际与页面不符——影响价格：30 分钟</li>
+                                        <li>实际与页面不符——影响客人入住体验：30 分钟</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>影响入住：视为推翻确认，首晚补偿</li>
+                                        <li>影响价格：视为推翻确认，首晚补偿</li>
+                                        <li>影响体验：赔付礼盒/房型/设施等条件的实际差价损失</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge tongcheng">同程</span></td>
+                                <td>4 小时</td>
+                                <td>
+                                    <ul>
+                                        <li>页面展示与酒店预订实际信息不符</li>
+                                        <li>设施问题不符，核实属实</li>
+                                        <li>投诉酒店服务态度，核实属实/不属实</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>免费升级（用户接受）</li>
+                                        <li>收费升级房型</li>
+                                        <li>换同类型其他酒店</li>
+                                        <li>赔付差价，最高不大于整单金额</li>
+                                        <li>酌情补偿（服务态度问题）</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge ctrip">携程</span></td>
+                                <td>5 分钟（IM）</td>
+                                <td>
+                                    <ul>
+                                        <li>店铺信息违规（营业执照过期等）</li>
+                                        <li>信息不实（公司名称、logo 等）</li>
+                                        <li>滥发信息（夸大承诺等）</li>
+                                        <li>发布混淆信息</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>情节轻微：警告及产品下线</li>
+                                        <li>情节一般：产品下线、整店下架</li>
+                                        <li>情节严重：封店解约</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>5. 协商退 (Negotiated Cancellation)</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">平台</th>
+                                <th style="width: 25%;">场景分类</th>
+                                <th style="width: 30%;">处理时效</th>
+                                <th style="width: 30%;">赔付规则</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="platform-badge fliggy">飞猪</span></td>
+                                <td>
+                                    <ul>
+                                        <li>确认前加价取消/变价/修改</li>
+                                        <li>不可抗力因素</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>确认前：即时处理</li>
+                                        <li>不可抗力：24 小时内</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>确认前：商家应为买家全额退款</li>
+                                        <li>不可抗力：100% 退款，无赔付</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge tongcheng">同程</span></td>
+                                <td>
+                                    <ul>
+                                        <li>客户原因取消</li>
+                                        <li>非用户主观原因取消（生病、亲人去世、航班取消、台风地震等）</li>
+                                        <li>当天入住（已到店/未到店）</li>
+                                        <li>非当天入住（工作时间内/非工作时间）</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>客户原因：建议 4 小时</li>
+                                        <li>非主观原因：建议 4 小时</li>
+                                        <li>当天入住：1-2 小时</li>
+                                        <li>非当天入住：4 小时/跟进至工作时间 2 小时</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>客户原因：不赔付</li>
+                                        <li>非主观原因：提供证明争取原单免费/罚金取消</li>
+                                        <li>未争取到原单退，走不可抗力证明：赔付</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><span class="platform-badge ctrip">携程</span></td>
+                                <td>
+                                    <ul>
+                                        <li>7 天无理由退货（部分品类）</li>
+                                        <li>商品质量问题</li>
+                                        <li>商品破损、少件</li>
+                                        <li>客户原因退换货</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>商品未发货：支持订单取消</li>
+                                        <li>商品已发货未签收：拦截或退回</li>
+                                        <li>商品已发货已签收：7 天内申请</li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        <li>质量问题：服务商承担来回运费</li>
+                                        <li>客户原因：包邮产品酒店承担返程运费</li>
+                                        <li>非包邮产品：酒店承担来回运费</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 响应时效对比 -->
+            <div class="section" id="response-time">
+                <h2><span class="icon">⏱️</span> 响应时效要求对比</h2>
+                
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>场景</th>
+                                <th><span class="platform-badge fliggy">飞猪</span></th>
+                                <th><span class="platform-badge meituan">美团</span></th>
+                                <th><span class="platform-badge tongcheng">同程</span></th>
+                                <th><span class="platform-badge ctrip">携程</span></th>
+                                <th><span class="platform-badge qunar">去哪儿</span></th>
+                                <th><span class="platform-badge agoda">Agoda</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>到店无房</strong></td>
+                                <td class="strict">10 分钟</td>
+                                <td class="strict">10 分钟</td>
+                                <td class="medium">0.5-1 小时</td>
+                                <td class="strict">10 分钟</td>
+                                <td class="medium">未明确</td>
+                                <td class="good">24 小时</td>
+                            </tr>
+                            <tr>
+                                <td><strong>查无预订</strong></td>
+                                <td class="strict">20 分钟</td>
+                                <td class="strict">20 分钟</td>
+                                <td class="good">4 小时</td>
+                                <td class="strict">5 分钟 (IM)</td>
+                                <td class="medium">未明确</td>
+                                <td class="good">24 小时</td>
+                            </tr>
+                            <tr>
+                                <td><strong>信息不符 (影响入住)</strong></td>
+                                <td class="strict">10 分钟</td>
+                                <td class="strict">10 分钟</td>
+                                <td class="good">4 小时</td>
+                                <td class="strict">5 分钟 (IM)</td>
+                                <td class="medium">未明确</td>
+                                <td class="good">24 小时</td>
+                            </tr>
+                            <tr>
+                                <td><strong>信息不符 (影响价格)</strong></td>
+                                <td class="medium">30 分钟</td>
+                                <td class="medium">30 分钟</td>
+                                <td class="good">4 小时</td>
+                                <td class="strict">5 分钟 (IM)</td>
+                                <td class="medium">未明确</td>
+                                <td class="good">24 小时</td>
+                            </tr>
+                            <tr>
+                                <td><strong>信息不符 (影响体验)</strong></td>
+                                <td class="medium">30 分钟</td>
+                                <td class="medium">30 分钟</td>
+                                <td class="good">4 小时</td>
+                                <td class="strict">5 分钟 (IM)</td>
+                                <td class="medium">未明确</td>
+                                <td class="good">24 小时</td>
+                            </tr>
+                            <tr>
+                                <td><strong>协商取消</strong></td>
+                                <td class="good">24 小时</td>
+                                <td class="medium">未明确</td>
+                                <td class="good">4 小时</td>
+                                <td class="good">24 小时</td>
+                                <td class="medium">未明确</td>
+                                <td class="good">48 小时</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IM 客服响应</strong></td>
+                                <td class="medium">未明确</td>
+                                <td class="medium">未明确</td>
+                                <td class="medium">未明确</td>
+                                <td class="strict">5 分钟</td>
+                                <td class="medium">未明确</td>
+                                <td class="good">24 小时</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <strong>💡 关键发现：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li><strong>国内平台响应要求更严格</strong>：飞猪、美团、携程对紧急场景的响应时效要求在 10-20 分钟，而国际平台 Agoda 为 24 小时</li>
+                        <li><strong>携程 IM 响应最严格</strong>：要求 5 分钟内回复，并有详细的流量降权处罚机制</li>
+                        <li><strong>同程时效相对宽松</strong>：多数场景给到 4 小时处理时间，但赔付标准较为灵活</li>
+                        <li><strong>去哪儿规则不够透明</strong>：多数场景未明确响应时效要求</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 赔付规则对比 -->
+            <div class="section" id="compensation-rules">
+                <h2><span class="icon">💰</span> 赔付规则详细对比</h2>
+                
+                <h3>赔付金额对比表</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>场景</th>
+                                <th><span class="platform-badge fliggy">飞猪</span></th>
+                                <th><span class="platform-badge meituan">美团</span></th>
+                                <th><span class="platform-badge tongcheng">同程</span></th>
+                                <th><span class="platform-badge ctrip">携程</span></th>
+                                <th><span class="platform-badge qunar">去哪儿</span></th>
+                                <th><span class="platform-badge agoda">Agoda</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>到店无房</strong></td>
+                                <td class="strict">原单退款 + 首晚房费补偿</td>
+                                <td class="strict">原单退款 + 首晚房费补偿</td>
+                                <td class="medium">差价赔付≤首晚</td>
+                                <td class="medium">订单金额 5% (10-50 元)</td>
+                                <td class="strict">原单退款 + 最高首晚房费</td>
+                                <td class="good">协商处理</td>
+                            </tr>
+                            <tr>
+                                <td><strong>查无预订</strong></td>
+                                <td class="strict">原单退款</td>
+                                <td class="strict">原单退款</td>
+                                <td class="medium">免费升级/换酒店</td>
+                                <td class="medium">流量降权</td>
+                                <td class="medium">协商处理</td>
+                                <td class="good">协商处理</td>
+                            </tr>
+                            <tr>
+                                <td><strong>确认后退价</strong></td>
+                                <td class="strict">原单退款 + 首晚补偿</td>
+                                <td class="strict">原单退款 + 首晚补偿</td>
+                                <td class="medium">赔付差价 (情感赔付)</td>
+                                <td class="medium">协商处理</td>
+                                <td class="medium">协商处理</td>
+                                <td class="good">协商处理</td>
+                            </tr>
+                            <tr>
+                                <td><strong>信息不符 (影响入住)</strong></td>
+                                <td class="strict">同到店无房标准</td>
+                                <td class="strict">同到店无房标准</td>
+                                <td class="medium">赔付差价≤整单</td>
+                                <td class="strict">产品下线/封店</td>
+                                <td class="medium">协商处理</td>
+                                <td class="good">影响评分</td>
+                            </tr>
+                            <tr>
+                                <td><strong>信息不符 (影响价格)</strong></td>
+                                <td class="strict">同到店加价标准</td>
+                                <td class="strict">同到店加价标准</td>
+                                <td class="medium">赔付差价</td>
+                                <td class="medium">流量降权</td>
+                                <td class="medium">协商处理</td>
+                                <td class="good">影响评分</td>
+                            </tr>
+                            <tr>
+                                <td><strong>信息不符 (影响体验)</strong></td>
+                                <td class="medium">实际差价损失</td>
+                                <td class="medium">实际差价损失</td>
+                                <td class="medium">酌情补偿</td>
+                                <td class="medium">警告/下线</td>
+                                <td class="medium">协商处理</td>
+                                <td class="good">影响评分</td>
+                            </tr>
+                            <tr>
+                                <td><strong>延迟发货/响应</strong></td>
+                                <td class="medium">未明确</td>
+                                <td class="medium">未明确</td>
+                                <td class="medium">流量降权</td>
+                                <td class="medium">订单金额 5% (10-50 元)</td>
+                                <td class="medium">未明确</td>
+                                <td class="good">影响评分</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>处罚机制对比</h3>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>🐷 飞猪</h4>
+                        <ul>
+                            <li><strong>保证金制度</strong>：先行赔付，从保证金直接划扣</li>
+                            <li><strong>扣分机制</strong>：违规扣分，影响店铺权重</li>
+                            <li><strong>降权处罚</strong>：搜索排名下降</li>
+                            <li><strong>关店风险</strong>：严重违规可关闭店铺</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>🟡 美团</h4>
+                        <ul>
+                            <li><strong>先行赔付</strong>：平台先行赔付后向商家追偿</li>
+                            <li><strong>流量处罚</strong>：降权、限制展示</li>
+                            <li><strong>罚款机制</strong>：根据违规程度罚款</li>
+                            <li><strong>终止合作</strong>：严重违规终止合作</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>🔵 同程</h4>
+                        <ul>
+                            <li><strong>情感赔付</strong>：方案无法实现时的情感补偿</li>
+                            <li><strong>流量降权</strong>：物流履约率影响展示权重</li>
+                            <li><strong>建议时效</strong>：多数为建议时效，非强制</li>
+                            <li><strong>协商为主</strong>：优先协商解决</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>🟢 携程</h4>
+                        <ul>
+                            <li><strong>保证金没收</strong>：严重违规没收保证金</li>
+                            <li><strong>流量降权</strong>：详细的履约率系数 (0-1)</li>
+                            <li><strong>IM 考核</strong>：5 分钟响应率考核</li>
+                            <li><strong>封店解约</strong>：情节特别严重封店</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>🦘 去哪儿</h4>
+                        <ul>
+                            <li><strong>全保障政策</strong>：退还全部费用 + 最高首晚赔偿</li>
+                            <li><strong>降级限流</strong>：商家违约降级限流</li>
+                            <li><strong>区别对待</strong>：存在投诉区别对待情况</li>
+                            <li><strong>协商为主</strong>：多数情况协商解决</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>🟠 Agoda</h4>
+                        <ul>
+                            <li><strong>评分影响</strong>：违规影响商家评分</li>
+                            <li><strong>排名下降</strong>：搜索结果排名下降</li>
+                            <li><strong>暂停合作</strong>：严重违规暂停合作</li>
+                            <li><strong>相对宽松</strong>：处罚力度相对较轻</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 平台差异总结 -->
+            <div class="section" id="platform-differences">
+                <h2><span class="icon">🔍</span> 飞猪与其他平台服务规则不一致点总结</h2>
+                
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 20%;">对比维度</th>
+                                <th style="width: 25%;">飞猪规则</th>
+                                <th style="width: 25%;">其他平台规则</th>
+                                <th style="width: 30%;">差异分析</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>赔付机制</strong></td>
+                                <td class="highlight-diff">保证金先行赔付</td>
+                                <td>事后追责为主</td>
+                                <td>
+                                    <ul>
+                                        <li>飞猪从保证金直接划扣，赔付速度快</li>
+                                        <li>其他平台多为客户投诉后处理</li>
+                                        <li>飞猪对商家资金压力更大</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>响应时效</strong></td>
+                                <td class="highlight-diff">10-30 分钟分级</td>
+                                <td>5 分钟 -4 小时不等</td>
+                                <td>
+                                    <ul>
+                                        <li>飞猪按场景严重程度分级 (10/30 分钟)</li>
+                                        <li>携程 IM 要求最严格 (5 分钟)</li>
+                                        <li>同程相对宽松 (4 小时)</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>赔付标准</strong></td>
+                                <td class="highlight-diff">首晚房费补偿</td>
+                                <td>差异较大</td>
+                                <td>
+                                    <ul>
+                                        <li>飞猪/美团：首晚房费补偿（明确）</li>
+                                        <li>携程：订单金额 5%（10-50 元，较低）</li>
+                                        <li>同程：差价赔付 + 情感赔付（灵活）</li>
+                                        <li>去哪儿：最高首晚房费（弹性）</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>推翻认定</strong></td>
+                                <td class="highlight-diff">10 分钟 3 次外呼</td>
+                                <td>标准不一</td>
+                                <td>
+                                    <ul>
+                                        <li>飞猪：10 分钟内外呼 3 次无法接通即认定</li>
+                                        <li>美团：类似飞猪</li>
+                                        <li>其他平台：认定标准相对模糊</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>信息不符分级</strong></td>
+                                <td class="highlight-diff">三级分类 (入住/价格/体验)</td>
+                                <td>分类较粗</td>
+                                <td>
+                                    <ul>
+                                        <li>飞猪/美团：明确三级分类，赔付标准不同</li>
+                                        <li>同程：统一按信息/服务处理</li>
+                                        <li>携程：按违规情节轻重处理</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>协商退处理</strong></td>
+                                <td class="highlight-diff">确认前全额退款</td>
+                                <td>需协商/证明</td>
+                                <td>
+                                    <ul>
+                                        <li>飞猪：确认前加价取消需全额退款</li>
+                                        <li>同程：需争取原单免费/罚金取消</li>
+                                        <li>携程：7 天无理由（部分品类）</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>处罚执行</strong></td>
+                                <td class="highlight-diff">系统自动划扣</td>
+                                <td>人工审核为主</td>
+                                <td>
+                                    <ul>
+                                        <li>飞猪：系统自动从保证金划扣</li>
+                                        <li>其他平台：多需人工审核确认</li>
+                                        <li>飞猪执行效率更高，申诉空间小</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>入驻门槛</strong></td>
+                                <td class="highlight-diff">需缴纳保证金</td>
+                                <td>多数免费入驻</td>
+                                <td>
+                                    <ul>
+                                        <li>飞猪：需缴纳保证金（1 万 -10 万）</li>
+                                        <li>其他平台：大多免费入驻</li>
+                                        <li>飞猪前期投入成本更高</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ 商家需特别注意：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li><strong>飞猪保证金风险</strong>：飞猪要求缴纳保证金且可自动划扣，商家需预留足够资金应对可能的赔付</li>
+                        <li><strong>响应时效压力</strong>：飞猪/美团 10 分钟响应要求远高于国际平台，需配置专职客服团队</li>
+                        <li><strong>赔付成本差异</strong>：飞猪/美团首晚补偿可能远高于携程的 5% 赔付（10-50 元）</li>
+                        <li><strong>规则透明度</strong>：去哪儿规则不够透明，存在投诉区别对待风险</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 商家应对建议 -->
+            <div class="section" id="recommendations">
+                <h2><span class="icon">💡</span> 商家应对建议</h2>
+                
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>🏠 房态管理</h4>
+                        <ul>
+                            <li>建立<strong>中央房态系统</strong>，实时同步各平台库存</li>
+                            <li>设置<strong>超售预警机制</strong>，房态紧张时提前关闭渠道</li>
+                            <li>与同级酒店建立<strong>应急合作关系</strong>，备无房时转单</li>
+                            <li>每日<strong>早晚两次核对</strong>各平台房态数据</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>📞 客服配置</h4>
+                        <ul>
+                            <li>配置<strong>专职客服团队</strong>，确保 10 分钟响应达标</li>
+                            <li>建立<strong>7×24 小时值班制度</strong>，覆盖非工作时间</li>
+                            <li>制定<strong>标准话术库</strong>，提高响应效率</li>
+                            <li>定期<strong>培训考核</strong>，确保服务质量</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>📋 流程优化</h4>
+                        <ul>
+                            <li>制定<strong>应急预案 SOP</strong>，明确各类场景处理流程</li>
+                            <li>建立<strong>快速决策机制</strong>，授权一线员工一定赔付权限</li>
+                            <li>设置<strong>升级处理流程</strong>，复杂问题快速上报</li>
+                            <li>定期<strong>复盘分析</strong>投诉案例，持续改进</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>💰 成本控制</h4>
+                        <ul>
+                            <li>预留<strong>赔付准备金</strong>，应对飞猪保证金划扣</li>
+                            <li>购买<strong>商业保险</strong>，转移部分赔付风险</li>
+                            <li>优化<strong>定价策略</strong>，将赔付成本纳入定价考量</li>
+                            <li>定期<strong>分析赔付数据</strong>，识别高风险渠道</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>📊 数据监控</h4>
+                        <ul>
+                            <li>建立<strong>核心指标看板</strong>，监控拒单率、投诉率</li>
+                            <li>设置<strong>预警阈值</strong>，指标异常及时干预</li>
+                            <li>定期<strong>平台规则更新</strong>，确保合规经营</li>
+                            <li>跟踪<strong>行业最佳实践</strong>，学习先进经验</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>🤝 平台沟通</h4>
+                        <ul>
+                            <li>维护<strong>平台业务经理</strong>良好关系</li>
+                            <li>积极参与<strong>平台培训</strong>，了解最新政策</li>
+                            <li>遇到争议及时<strong>申诉沟通</strong>，保留证据</li>
+                            <li>关注<strong>平台公告</strong>，第一时间响应规则变化</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="note">
+                    <strong>📌 优先级建议：</strong>
+                    <ol style="margin-top: 10px; padding-left: 20px;">
+                        <li><strong>高优先级</strong>：房态同步系统、专职客服团队、应急预案 SOP</li>
+                        <li><strong>中优先级</strong>：赔付准备金、数据监控看板、平台关系维护</li>
+                        <li><strong>低优先级</strong>：商业保险、定期培训、行业交流</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 官方规则链接 -->
+            <div class="section">
+                <h2>🔗 官方规则链接参考</h2>
+                <div class="note">
+                    <strong>📎 各平台官方规则入口：</strong>
+                    <ul style="margin-top: 10px; padding-left: 20px; line-height: 2;">
+                        <li><strong>飞猪：</strong> <a href="https://www.fliggy.com/terms" target="_blank">平台服务协议</a> | <a href="https://open.alitrip.com/" target="_blank">飞猪开放平台</a></li>
+                        <li><strong>美团：</strong> <a href="https://hotel.meituan.com/join/" target="_blank">酒店商家入驻</a> | <a href="https://www.meituan.com/terms/" target="_blank">平台服务协议</a></li>
+                        <li><strong>同程：</strong> <a href="https://www.ly.com/" target="_blank">同程旅行官网</a></li>
+                        <li><strong>携程：</strong> <a href="https://ebooking.ctrip.com/" target="_blank">eBooking 商家后台</a> | <a href="https://www.trip.com/list-your-property/" target="_blank">酒店入驻申请</a></li>
+                        <li><strong>去哪儿：</strong> <a href="https://www.qunar.com/" target="_blank">去哪儿网官网</a></li>
+                        <li><strong>Agoda：</strong> <a href="https://partnerhub.agoda.com/" target="_blank">Agoda Partner Hub</a> | <a href="https://www.agoda.com/partners/" target="_blank">商家合作伙伴</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 免责声明 -->
+            <div class="section">
+                <h2>⚠️ 免责声明</h2>
+                <div class="warning">
+                    <p>本报告基于公开信息和平台官方文档整理，规则可能随时变更。具体政策请以各平台最新官方公告为准。</p>
+                    <p style="margin-top: 10px;">佣金率、结算周期等商务条款可能因酒店类型、合作模式、地区等因素有所不同，建议直接联系平台业务经理获取准确信息。</p>
+                    <p style="margin-top: 10px;"><strong>报告生成日期：2026 年 3 月 30 日</strong></p>
+                    <p style="margin-top: 10px;"><strong>数据版本：2025-2026</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 OTA 平台商家服务规范对比分析报告 | 数据仅供参考，具体以官方为准</p>
+            <p>📧 如有疑问，请联系平台业务经理获取最新规则信息</p>
+        </footer>
+    </div>
+</body>
+</html>

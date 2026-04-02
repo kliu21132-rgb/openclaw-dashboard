@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小红书 - 飞猪国际酒店舆情报告</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #ff2442 0%, #ff6b81 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 36, 66, 0.3);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+        .header p {
+            margin: 5px 0;
+            opacity: 0.95;
+        }
+        .alert-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+        .alert-box strong {
+            color: #856404;
+        }
+        .post-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .post-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+        .post-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 12px 0;
+            line-height: 1.4;
+        }
+        .post-title a {
+            color: #ff2442;
+            text-decoration: none;
+        }
+        .post-title a:hover {
+            text-decoration: underline;
+        }
+        .post-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #666;
+            flex-wrap: wrap;
+        }
+        .post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .badge-today {
+            background-color: #ff2442;
+            color: white;
+        }
+        .badge-yesterday {
+            background-color: #ff6b81;
+            color: white;
+        }
+        .badge-old {
+            background-color: #e0e0e0;
+            color: #666;
+        }
+        .stats {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .stats h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff2442;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 13px;
+        }
+        .emoji {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 小红书飞猪国际酒店舆情报告</h1>
+        <p>搜索关键词：<strong>飞猪国际酒店</strong></p>
+        <p>报告生成时间：2026-03-13 10:30 GMT+8</p>
+        <p>数据时间范围：2026-03-12 至 2026-03-13（昨天和今天）</p>
+    </div>
+
+    <div class="alert-box">
+        <strong>⚠️ 重要提示：</strong> 在搜索到的结果中，<strong>未发现</strong> 2026-03-12 至 2026-03-13 期间新增的帖子。
+        最近的相关帖子发布日期为 2026-03-01。以下为搜索到的全部相关舆情内容供参考。
+    </div>
+
+    <div class="stats">
+        <h3>📈 舆情统计</h3>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value">15</div>
+                <div class="stat-label">相关帖子总数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">0</div>
+                <div class="stat-label">昨天新增 (03-12)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">0</div>
+                <div class="stat-label">今天新增 (03-13)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">15</div>
+                <div class="stat-label">历史帖子</div>
+            </div>
+        </div>
+    </div>
+
+    <h2 style="color: #333; margin-bottom: 15px;">📝 搜索结果详情</h2>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/69a3dae30000000022021752" target="_blank">飞猪太恶心了</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">03-01</span>
+            <span>👤 南风 堡</span>
+            <span>👍 30</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/699acbfe000000001d024d6d" target="_blank">千万不要用飞猪预订国际酒店 -（终极方案）</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">02-22</span>
+            <span>👤 NICK</span>
+            <span>👍 6</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/69990b50000000001a033f24" target="_blank">飞猪国际酒店使用感很差</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">02-21</span>
+            <span>👤 银河🌌美少女</span>
+            <span>👍 赞</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/6990b8af0000000015038757" target="_blank">飞猪国际酒店订单更改日期成功全记录📝</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">02-15</span>
+            <span>👤 Cynthia</span>
+            <span>👍 2</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/6943b0f5000000001e013bf3" target="_blank">避坑飞猪预定酒店！！恶意欺诈！！</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-12-18</span>
+            <span>👤 米参玄师</span>
+            <span>👍 18</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/694031cf000000001d03d214" target="_blank">实在打不过，不再投诉了</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-12-16</span>
+            <span>👤 Moz</span>
+            <span>👍 7</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/69382920000000001902516d" target="_blank">千万不要用飞猪预订国际酒店系列 -（2）</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-12-09</span>
+            <span>👤 NICK</span>
+            <span>👍 6</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/69317761000000000d0384c2" target="_blank">千万不要用飞猪预订国际酒店系列 -（0）</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-12-04</span>
+            <span>👤 NICK</span>
+            <span>👍 3</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/690817150000000004016443" target="_blank">飞猪国际酒店部真的头铁</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-11-12</span>
+            <span>👤 小红薯 669FA1C5</span>
+            <span>👍 赞</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/6926899c000000000d03a1c7" target="_blank">飞猪万豪升白金挑战体验超差</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-11-27</span>
+            <span>👤 光影</span>
+            <span>👍 15</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/68e0d910000000000501224f" target="_blank">不要用飞猪定境外酒店</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-10-04</span>
+            <span>👤 Life is beautiful</span>
+            <span>👍 5</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/68e0d87e00000000070344d2" target="_blank">飞猪吐槽贴</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-10-04</span>
+            <span>👤 fddddddd（装修版）</span>
+            <span>👍 7</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/68da9d350000000012022dc3" target="_blank">飞猪预定国际酒店没有确认号</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-09-29</span>
+            <span>👤 要快乐呀</span>
+            <span>👍 7</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/68974c95000000002302d491" target="_blank">飞猪国际，我的维权之路，你的避坑指南</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-08-09</span>
+            <span>👤 小红薯 F6568526</span>
+            <span>👍 7</span>
+        </div>
+    </div>
+
+    <div class="post-card">
+        <h3 class="post-title"><a href="https://www.xiaohongshu.com/search_result/680fb6230000000022037f73" target="_blank">😡酒店莫名取消？避雷飞猪国际！系统就有问题</a></h3>
+        <div class="post-meta">
+            <span class="badge badge-old">2025-04-29</span>
+            <span>👤 Jill</span>
+            <span>👍 30</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>数据来源：小红书 (xiaohongshu.com)</p>
+        <p>报告由 OpenClaw 自动生成</p>
+    </div>
+</body>
+</html>

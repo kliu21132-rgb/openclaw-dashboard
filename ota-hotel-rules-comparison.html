@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国际酒店 OTA 平台规则对比报告</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 40px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .meta-info {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 0.9em;
+            color: #666;
+        }
+        .meta-info span {
+            margin-right: 30px;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            font-size: 1.8em;
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .section h3 {
+            font-size: 1.4em;
+            color: #4a5568;
+            margin: 25px 0 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+        th {
+            background: #667eea;
+            color: #fff;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        tr:hover {
+            background: #edf2f7;
+        }
+        .platform-logo {
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        .booking { background: #003580; color: #fff; }
+        .expedia { background: #1e2756; color: #fff; }
+        .agoda { background: #f68b1f; color: #fff; }
+        .trip { background: #287d7d; color: #fff; }
+        .fliggy { background: #ff6b00; color: #fff; }
+        .meituan { background: #ffd100; color: #333; }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .good { color: #28a745; font-weight: 600; }
+        .medium { color: #ffc107; font-weight: 600; }
+        .strict { color: #dc3545; font-weight: 600; }
+        .note {
+            background: #e7f3ff;
+            border-left: 4px solid #2196f3;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .links {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+        }
+        .links a:hover {
+            text-decoration: underline;
+        }
+        .summary-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .summary-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .summary-card h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .summary-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .summary-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .summary-card li:last-child {
+            border-bottom: none;
+        }
+        .summary-card li::before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+        footer {
+            background: #2d3748;
+            color: #fff;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9em;
+        }
+        @media print {
+            body { background: #fff; }
+            .container { box-shadow: none; }
+            th { background: #667eea !important; -webkit-print-color-adjust: exact; }
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8em; }
+            .content { padding: 20px; }
+            table { font-size: 0.85em; }
+            th, td { padding: 10px 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏨 国际酒店 OTA 平台规则对比报告</h1>
+            <p>对客规则 vs 对商规则 全面分析</p>
+        </header>
+        
+        <div class="meta-info">
+            <span>📅 生成日期：2026 年 3 月 18 日</span>
+            <span>🌍 覆盖平台：6 大主流 OTA</span>
+            <span>📊 数据版本：2025-2026</span>
+        </div>
+
+        <div class="content">
+            <!-- 执行摘要 -->
+            <div class="section">
+                <h2>📋 执行摘要</h2>
+                <div class="summary-box">
+                    <div class="summary-card">
+                        <h4>对客规则核心要点</h4>
+                        <ul>
+                            <li>取消政策：各平台差异显著，从免费取消到不可取消</li>
+                            <li>价格保证：多数平台提供最优价格保证</li>
+                            <li>会员权益：积分、升级、延迟退房等福利</li>
+                            <li>支付方式：到店付/在线付/混合模式</li>
+                            <li>客服支持：7×24 小时多语言服务</li>
+                        </ul>
+                    </div>
+                    <div class="summary-card">
+                        <h4>对商规则核心要点</h4>
+                        <ul>
+                            <li>佣金率：10%-25% 不等，视合作模式而定</li>
+                            <li>房态管理：实时同步要求严格</li>
+                            <li>价格一致性：跨平台价格管控</li>
+                            <li>结算周期：月结为主，T+7 至 T+30</li>
+                            <li>违规处罚：降权、下架、罚款等措施</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 平台概览 -->
+            <div class="section">
+                <h2>🌐 平台概览</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>总部</th>
+                            <th>成立时间</th>
+                            <th>覆盖国家/地区</th>
+                            <th>主要市场</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="platform-logo booking">Booking.com</span></td>
+                            <td>荷兰阿姆斯特丹</td>
+                            <td>1996 年</td>
+                            <td>220+</td>
+                            <td>欧洲、全球</td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-logo expedia">Expedia</span></td>
+                            <td>美国西雅图</td>
+                            <td>1996 年</td>
+                            <td>200+</td>
+                            <td>北美、全球</td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-logo agoda">Agoda</span></td>
+                            <td>新加坡</td>
+                            <td>2005 年</td>
+                            <td>200+</td>
+                            <td>亚太、全球</td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-logo trip">携程/Trip.com</span></td>
+                            <td>中国上海</td>
+                            <td>1999 年</td>
+                            <td>200+</td>
+                            <td>中国、亚太、全球</td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-logo fliggy">飞猪</span></td>
+                            <td>中国杭州</td>
+                            <td>2014 年</td>
+                            <td>200+</td>
+                            <td>中国、亚太</td>
+                        </tr>
+                        <tr>
+                            <td><span class="platform-logo meituan">美团酒店</span></td>
+                            <td>中国北京</td>
+                            <td>2013 年</td>
+                            <td>主要中国</td>
+                            <td>中国国内</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 对客规则对比 -->
+            <div class="section">
+                <h2>👤 对客规则对比</h2>
+                
+                <h3>1. 取消与退款政策</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>免费取消</th>
+                            <th>最晚取消时间</th>
+                            <th>退款处理时间</th>
+                            <th>不可取消政策</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Booking.com</strong></td>
+                            <td class="good">大部分房源支持</td>
+                            <td>入住前 24-48 小时</td>
+                            <td>7-14 个工作日</td>
+                            <td>部分特价房型</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expedia</strong></td>
+                            <td class="good">筛选功能完善</td>
+                            <td>入住前 24 小时</td>
+                            <td>7-10 个工作日</td>
+                            <td>明确标注</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agoda</strong></td>
+                            <td class="medium">视房源而定</td>
+                            <td>入住前 24-72 小时</td>
+                            <td>10-14 个工作日</td>
+                            <td>较多限制</td>
+                        </tr>
+                        <tr>
+                            <td><strong>携程/Trip.com</strong></td>
+                            <td class="good">大部分支持</td>
+                            <td>入住前 18:00</td>
+                            <td>3-7 个工作日</td>
+                            <td>特价房明确标注</td>
+                        </tr>
+                        <tr>
+                            <td><strong>飞猪</strong></td>
+                            <td class="good">信用住免取消</td>
+                            <td>入住当天 18:00</td>
+                            <td>1-3 个工作日</td>
+                            <td>部分活动房</td>
+                        </tr>
+                        <tr>
+                            <td><strong>美团酒店</strong></td>
+                            <td class="medium">视房源而定</td>
+                            <td>入住前 2-4 小时</td>
+                            <td>1-7 个工作日</td>
+                            <td>限时特价</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>2. 价格与支付</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>支付方式</th>
+                            <th>价格保证</th>
+                            <th>货币支持</th>
+                            <th>隐藏费用</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Booking.com</strong></td>
+                            <td>到店付/在线付</td>
+                            <td>价格匹配保证</td>
+                            <td>40+ 种货币</td>
+                            <td>税费单独显示</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expedia</strong></td>
+                            <td>在线付为主</td>
+                            <td>最优价格保证</td>
+                            <td>多货币</td>
+                            <td>总价显示</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agoda</strong></td>
+                            <td>在线付/到店付</td>
+                            <td>价格保证</td>
+                            <td>多货币</td>
+                            <td>税费可能另计</td>
+                        </tr>
+                        <tr>
+                            <td><strong>携程/Trip.com</strong></td>
+                            <td>混合模式</td>
+                            <td>低价保证</td>
+                            <td>多货币</td>
+                            <td>价格含税</td>
+                        </tr>
+                        <tr>
+                            <td><strong>飞猪</strong></td>
+                            <td>支付宝为主</td>
+                            <td>贵必赔</td>
+                            <td>人民币为主</td>
+                            <td>价格透明</td>
+                        </tr>
+                        <tr>
+                            <td><strong>美团酒店</strong></td>
+                            <td>微信/支付宝</td>
+                            <td>低价保障</td>
+                            <td>人民币</td>
+                            <td>价格含税</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>3. 会员与积分体系</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>会员计划</th>
+                            <th>积分获取</th>
+                            <th>积分使用</th>
+                            <th>高级权益</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Booking.com</strong></td>
+                            <td>Genius 会员</td>
+                            <td>住宿次数升级</td>
+                            <td>折扣优惠</td>
+                            <td>10-20% 折扣、免费早餐</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expedia</strong></td>
+                            <td>One Key</td>
+                            <td>消费累积</td>
+                            <td>抵扣房费</td>
+                            <td>专属优惠、升级</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agoda</strong></td>
+                            <td>AgodaVIP</td>
+                            <td>住宿累积</td>
+                            <td>现金返还</td>
+                            <td>高达 15% 返利</td>
+                        </tr>
+                        <tr>
+                            <td><strong>携程/Trip.com</strong></td>
+                            <td>携程会员</td>
+                            <td>消费累积</td>
+                            <td>兑换礼品/券</td>
+                            <td>专属客服、升级</td>
+                        </tr>
+                        <tr>
+                            <td><strong>飞猪</strong></td>
+                            <td>F 会员</td>
+                            <td>消费累积</td>
+                            <td>兑换权益</td>
+                            <td>信用住、快速入住</td>
+                        </tr>
+                        <tr>
+                            <td><strong>美团酒店</strong></td>
+                            <td>美团会员</td>
+                            <td>消费累积</td>
+                            <td>兑换红包</td>
+                            <td>会员价、优先客服</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>4. 客户服务</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>客服时间</th>
+                            <th>支持语言</th>
+                            <th>联系方式</th>
+                            <th>响应速度</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Booking.com</strong></td>
+                            <td>7×24 小时</td>
+                            <td>40+ 语言</td>
+                            <td>电话/在线/邮件</td>
+                            <td class="good">快速</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expedia</strong></td>
+                            <td>7×24 小时</td>
+                            <td>多语言</td>
+                            <td>电话/在线</td>
+                            <td class="good">快速</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agoda</strong></td>
+                            <td>7×24 小时</td>
+                            <td>多语言</td>
+                            <td>电话/在线/邮件</td>
+                            <td class="medium">中等</td>
+                        </tr>
+                        <tr>
+                            <td><strong>携程/Trip.com</strong></td>
+                            <td>7×24 小时</td>
+                            <td>中/英/日等</td>
+                            <td>电话/在线/APP</td>
+                            <td class="good">快速</td>
+                        </tr>
+                        <tr>
+                            <td><strong>飞猪</strong></td>
+                            <td>7×24 小时</td>
+                            <td>中文为主</td>
+                            <td>在线/电话</td>
+                            <td class="good">快速</td>
+                        </tr>
+                        <tr>
+                            <td><strong>美团酒店</strong></td>
+                            <td>7×24 小时</td>
+                            <td>中文</td>
+                            <td>在线/电话</td>
+                            <td class="good">快速</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 对商规则对比 -->
+            <div class="section">
+                <h2>🏢 对商规则对比</h2>
+                
+                <h3>1. 入驻与资质要求</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>入驻费用</th>
+                            <th>资质要求</th>
+                            <th>审核时间</th>
+                            <th>合同类型</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Booking.com</strong></td>
+                            <td class="good">免费入驻</td>
+                            <td>营业执照、经营许可证</td>
+                            <td>3-7 工作日</td>
+                            <td>电子合同</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expedia</strong></td>
+                            <td class="good">免费入驻</td>
+                            <td>营业执照、税务登记</td>
+                            <td>5-10 工作日</td>
+                            <td>电子合同</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agoda</strong></td>
+                            <td class="good">免费入驻</td>
+                            <td>营业执照、酒店资质</td>
+                            <td>3-7 工作日</td>
+                            <td>电子合同</td>
+                        </tr>
+                        <tr>
+                            <td><strong>携程/Trip.com</strong></td>
+                            <td class="good">免费入驻</td>
+                            <td>营业执照、特种行业许可证</td>
+                            <td>3-5 工作日</td>
+                            <td>电子合同</td>
+                        </tr>
+                        <tr>
+                            <td><strong>飞猪</strong></td>
+                            <td class="medium">保证金</td>
+                            <td>企业资质、品牌授权</td>
+                            <td>5-10 工作日</td>
+                            <td>平台协议</td>
+                        </tr>
+                        <tr>
+                            <td><strong>美团酒店</strong></td>
+                            <td class="good">免费入驻</td>
+                            <td>营业执照、卫生许可</td>
+                            <td>2-5 工作日</td>
+                            <td>电子合同</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="note">
+                    <strong>💡 注意：</strong> 飞猪平台通常要求商家缴纳保证金（根据类目不同，约 1 万 -10 万元不等），其他平台大多采用纯佣金模式，无入驻费用。
+                </div>
+
+                <h3>2. 佣金与费用结构</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>基础佣金率</th>
+                            <th>佣金模式</th>
+                            <th>额外费用</th>
+                            <th>结算周期</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Booking.com</strong></td>
+                            <td class="strict">15%-25%</td>
+                            <td>按成交金额</td>
+                            <td>支付处理费（可选）</td>
+                            <td>月结</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expedia</strong></td>
+                            <td class="strict">15%-25%</td>
+                            <td>按成交金额</td>
+                            <td>营销服务费（可选）</td>
+                            <td>月结</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agoda</strong></td>
+                            <td class="strict">15%-20%</td>
+                            <td>按成交金额</td>
+                            <td>支付手续费</td>
+                            <td>月结</td>
+                        </tr>
+                        <tr>
+                            <td><strong>携程/Trip.com</strong></td>
+                            <td class="medium">10%-20%</td>
+                            <td>按成交金额</td>
+                            <td>营销推广费（可选）</td>
+                            <td>月结/T+7</td>
+                        </tr>
+                        <tr>
+                            <td><strong>飞猪</strong></td>
+                            <td class="medium">5%-15%</td>
+                            <td>技术服务费</td>
+                            <td>支付手续费 0.6%</td>
+                            <td>T+7/T+15</td>
+                        </tr>
+                        <tr>
+                            <td><strong>美团酒店</strong></td>
+                            <td class="medium">8%-15%</td>
+                            <td>按成交金额</td>
+                            <td>配送费（如适用）</td>
+                            <td>月结</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="warning">
+                    <strong>⚠️ 重要提示：</strong> 佣金率会根据酒店类型、合作模式（预付/现付）、参与的活动等因素有所浮动。建议与平台业务经理确认具体费率。
+                </div>
+
+                <h3>3. 房态与价格管理</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>房态同步</th>
+                            <th>价格管控</th>
+                            <th>超订处理</th>
+                            <th>最低房价限制</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Booking.com</strong></td>
+                            <td>实时同步</td>
+                            <td>价格一致性要求</td>
+                            <td>严格处罚</td>
+                            <td>无强制</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expedia</strong></td>
+                            <td>实时同步</td>
+                            <td>最优价格条款</td>
+                            <td>严格处罚</td>
+                            <td>无强制</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agoda</strong></td>
+                            <td>实时同步</td>
+                            <td>价格监控</td>
+                            <td>严格处罚</td>
+                            <td>无强制</td>
+                        </tr>
+                        <tr>
+                            <td><strong>携程/Trip.com</strong></td>
+                            <td>实时同步</td>
+                            <td>价格一致性</td>
+                            <td>严格处罚</td>
+                            <td>部分活动要求</td>
+                        </tr>
+                        <tr>
+                            <td><strong>飞猪</strong></td>
+                            <td>API 对接</td>
+                            <td>平台管控</td>
+                            <td>严格处罚</td>
+                            <td>活动价要求</td>
+                        </tr>
+                        <tr>
+                            <td><strong>美团酒店</strong></td>
+                            <td>实时同步</td>
+                            <td>价格监控</td>
+                            <td>严格处罚</td>
+                            <td>无强制</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>4. 违规与处罚机制</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>常见违规</th>
+                            <th>处罚措施</th>
+                            <th>申诉机制</th>
+                            <th>封店风险</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Booking.com</strong></td>
+                            <td>超订、拒单、价格不一致</td>
+                            <td>降权、暂停、罚款</td>
+                            <td>在线申诉</td>
+                            <td class="strict">高</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expedia</strong></td>
+                            <td>超订、信息不实</td>
+                            <td>降权、暂停、罚款</td>
+                            <td>客服申诉</td>
+                            <td class="strict">高</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agoda</strong></td>
+                            <td>超订、取消订单</td>
+                            <td>降权、暂停</td>
+                            <td>在线申诉</td>
+                            <td class="medium">中</td>
+                        </tr>
+                        <tr>
+                            <td><strong>携程/Trip.com</strong></td>
+                            <td>超订、服务投诉</td>
+                            <td>降权、暂停、罚款</td>
+                            <td>业务经理申诉</td>
+                            <td class="strict">高</td>
+                        </tr>
+                        <tr>
+                            <td><strong>飞猪</strong></td>
+                            <td>虚假宣传、服务问题</td>
+                            <td>扣分、降权、关店</td>
+                            <td>平台申诉</td>
+                            <td class="strict">高</td>
+                        </tr>
+                        <tr>
+                            <td><strong>美团酒店</strong></td>
+                            <td>超订、服务投诉</td>
+                            <td>降权、暂停</td>
+                            <td>客服申诉</td>
+                            <td class="medium">中</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>5. 数据与报表</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>平台</th>
+                            <th>后台系统</th>
+                            <th>数据报表</th>
+                            <th>API 支持</th>
+                            <th>移动端管理</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Booking.com</strong></td>
+                            <td>Pulse App/Extranet</td>
+                            <td>详细经营数据</td>
+                            <td>支持</td>
+                            <td class="good">完善</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Expedia</strong></td>
+                            <td>Partner Central</td>
+                            <td>详细经营数据</td>
+                            <td>支持</td>
+                            <td class="good">完善</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agoda</strong></td>
+                            <td>YCS</td>
+                            <td>基础经营数据</td>
+                            <td>支持</td>
+                            <td class="good">完善</td>
+                        </tr>
+                        <tr>
+                            <td><strong>携程/Trip.com</strong></td>
+                            <td>eBooking</td>
+                            <td>详细经营数据</td>
+                            <td>支持</td>
+                            <td class="good">完善</td>
+                        </tr>
+                        <tr>
+                            <td><strong>飞猪</strong></td>
+                            <td>商家后台</td>
+                            <td>阿里数据赋能</td>
+                            <td>开放平台</td>
+                            <td class="good">完善</td>
+                        </tr>
+                        <tr>
+                            <td><strong>美团酒店</strong></td>
+                            <td>商家后台</td>
+                            <td>经营数据分析</td>
+                            <td>支持</td>
+                            <td class="good">完善</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 关键差异总结 -->
+            <div class="section">
+                <h2>🔍 关键差异总结</h2>
+                
+                <h3>对客规则差异</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>维度</th>
+                            <th>国际平台优势</th>
+                            <th>国内平台优势</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>取消政策</strong></td>
+                            <td>Booking/Expedia 免费取消房源多</td>
+                            <td>飞猪信用住免取消、美团灵活</td>
+                        </tr>
+                        <tr>
+                            <td><strong>价格透明度</strong></td>
+                            <td>税费单独显示，总价清晰</td>
+                            <td>价格含税，无隐藏费用</td>
+                        </tr>
+                        <tr>
+                            <td><strong>会员权益</strong></td>
+                            <td>Genius/One Key 全球通用</td>
+                            <td>本地化权益更丰富</td>
+                        </tr>
+                        <tr>
+                            <td><strong>客服支持</strong></td>
+                            <td>多语言、全球覆盖</td>
+                            <td>中文响应更快、更贴心</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>对商规则差异</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>维度</th>
+                            <th>国际平台特点</th>
+                            <th>国内平台特点</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>佣金率</strong></td>
+                            <td>15%-25%，相对较高</td>
+                            <td>5%-20%，飞猪最低</td>
+                        </tr>
+                        <tr>
+                            <td><strong>结算周期</strong></td>
+                            <td>月结为主</td>
+                            <td>T+7 至月结，更灵活</td>
+                        </tr>
+                        <tr>
+                            <td><strong>入驻门槛</strong></td>
+                            <td>免费入驻，审核较严</td>
+                            <td>飞猪需保证金，其他免费</td>
+                        </tr>
+                        <tr>
+                            <td><strong>处罚力度</strong></td>
+                            <td>超订处罚严格</td>
+                            <td>综合评分，多维度考核</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 官方链接 -->
+            <div class="section">
+                <h2>🔗 官方规则链接</h2>
+                <div class="links">
+                    <h3>Booking.com</h3>
+                    <a href="https://www.booking.com/content/terms.zh-cn.html" target="_blank">→ 用户条款与条件</a>
+                    <a href="https://partner.booking.com/zh-cn" target="_blank">→ 商家合作伙伴中心</a>
+                    <a href="https://www.booking.com/content/cancellation.zh-cn.html" target="_blank">→ 取消政策说明</a>
+                    
+                    <h3>Expedia</h3>
+                    <a href="https://www.expedia.com/p/support" target="_blank">→ 客户支持中心</a>
+                    <a href="https://partnercentral.expediagroup.com/" target="_blank">→ 商家合作伙伴中心</a>
+                    
+                    <h3>Agoda</h3>
+                    <a href="https://www.agoda.com/zh-cn/terms/terms-of-use.html" target="_blank">→ 用户使用条款</a>
+                    <a href="https://www.agoda.com/partners/" target="_blank">→ 商家合作伙伴</a>
+                    
+                    <h3>携程/Trip.com</h3>
+                    <a href="https://www.trip.com/list-your-property/" target="_blank">→ 酒店入驻申请</a>
+                    <a href="https://ebooking.ctrip.com/" target="_blank">→ eBooking 商家后台</a>
+                    <a href="https://ebooking.ctrip.com/ebkovsassembly/HotelApply" target="_blank">→ 酒店加盟页面</a>
+                    
+                    <h3>飞猪</h3>
+                    <a href="https://www.fliggy.com/terms" target="_blank">→ 平台服务协议</a>
+                    <a href="https://open.alitrip.com/" target="_blank">→ 飞猪开放平台</a>
+                    <a href="https://open.alitrip.com/businessDetail.htm?tagId=88" target="_blank">→ 商家入驻</a>
+                    
+                    <h3>美团酒店</h3>
+                    <a href="https://hotel.meituan.com/join/" target="_blank">→ 酒店商家入驻</a>
+                    <a href="https://www.meituan.com/terms/" target="_blank">→ 平台服务协议</a>
+                </div>
+            </div>
+
+            <!-- 免责声明 -->
+            <div class="section">
+                <h2>⚠️ 免责声明</h2>
+                <div class="warning">
+                    <p>本报告基于公开信息和平台官方文档整理，规则可能随时变更。具体政策请以各平台最新官方公告为准。</p>
+                    <p style="margin-top: 10px;">佣金率、结算周期等商务条款可能因酒店类型、合作模式、地区等因素有所不同，建议直接联系平台业务经理获取准确信息。</p>
+                    <p style="margin-top: 10px;">报告生成日期：2026 年 3 月 18 日</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 OTA 酒店平台规则对比报告 | 数据仅供参考，具体以官方为准</p>
+        </footer>
+    </div>
+</body>
+</html>
