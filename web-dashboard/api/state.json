@@ -1,6 +1,6 @@
 {
   "status": "busy",
-  "visitors": 4,
+  "visitors": 5,
   "tasks": [
     {
       "id": "668e8b55-c6a2-4dd5-9922-877d427e9216",
@@ -17,7 +17,7 @@
       "completedAt": "2026-04-07T09:06:35.026Z"
     }
   ],
-  "lastUpdate": "2026-04-07T09:15:55.454Z",
+  "lastUpdate": "2026-04-07T09:31:58.344Z",
   "messages": [
     {
       "id": "4b697178-d175-4bdc-994f-93d80a06b2af",
@@ -36,6 +36,12 @@
       "content": "ngrok 已配置但需要验证 Authtoken 有效性。请检查 token 是否正确，或尝试重新获取新的 Authtoken",
       "from": "系统",
       "timestamp": "2026-04-07T09:15:55.454Z"
+    },
+    {
+      "id": "686c2957-09f3-479b-bdd0-cf827a472e70",
+      "content": "外网访问配置报告已生成。建议尝试：ssh -R 80:localhost:3000 serveo.net",
+      "from": "系统",
+      "timestamp": "2026-04-07T09:31:58.344Z"
     }
   ]
 }
