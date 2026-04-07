@@ -1,6 +1,6 @@
 {
   "status": "busy",
-  "visitors": 2,
+  "visitors": 4,
   "tasks": [
     {
       "id": "668e8b55-c6a2-4dd5-9922-877d427e9216",
@@ -12,12 +12,12 @@
     {
       "id": "ff3bde9c-1909-493d-8a18-529e02b85379",
       "name": "配置外网访问 (ngrok)",
-      "status": "pending",
+      "status": "completed",
       "createdAt": "2026-04-07T09:05:42.366Z",
-      "completedAt": null
+      "completedAt": "2026-04-07T09:06:35.026Z"
     }
   ],
-  "lastUpdate": "2026-04-07T09:06:01.512Z",
+  "lastUpdate": "2026-04-07T09:15:55.454Z",
   "messages": [
     {
       "id": "4b697178-d175-4bdc-994f-93d80a06b2af",
@@ -30,6 +30,12 @@
       "content": "ngrok 已安装完成！请按照 ngrok 配置指南.md 完成认证配置",
       "from": "OpenClaw 助手",
       "timestamp": "2026-04-07T09:06:01.512Z"
+    },
+    {
+      "id": "aff018b7-645a-44c1-b73c-c21430e9158b",
+      "content": "ngrok 已配置但需要验证 Authtoken 有效性。请检查 token 是否正确，或尝试重新获取新的 Authtoken",
+      "from": "系统",
+      "timestamp": "2026-04-07T09:15:55.454Z"
     }
   ]
 }
