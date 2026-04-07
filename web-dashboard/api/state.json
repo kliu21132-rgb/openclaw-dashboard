@@ -1,7 +1,35 @@
 {
-  "status": "running",
-  "visitors": 0,
-  "tasks": [],
-  "lastUpdate": "2026-04-07T09:00:36.534Z",
-  "messages": []
+  "status": "busy",
+  "visitors": 2,
+  "tasks": [
+    {
+      "id": "668e8b55-c6a2-4dd5-9922-877d427e9216",
+      "name": "部署 OpenClaw Web Dashboard",
+      "status": "completed",
+      "createdAt": "2026-04-07T09:05:42.339Z",
+      "completedAt": "2026-04-07T09:06:01.482Z"
+    },
+    {
+      "id": "ff3bde9c-1909-493d-8a18-529e02b85379",
+      "name": "配置外网访问 (ngrok)",
+      "status": "pending",
+      "createdAt": "2026-04-07T09:05:42.366Z",
+      "completedAt": null
+    }
+  ],
+  "lastUpdate": "2026-04-07T09:06:01.512Z",
+  "messages": [
+    {
+      "id": "4b697178-d175-4bdc-994f-93d80a06b2af",
+      "content": "网站已启动！欢迎使用 OpenClaw Web Dashboard",
+      "from": "系统管理员",
+      "timestamp": "2026-04-07T09:05:42.326Z"
+    },
+    {
+      "id": "6c6c6e4d-fb86-4f3d-8a8d-3378d2e73010",
+      "content": "ngrok 已安装完成！请按照 ngrok 配置指南.md 完成认证配置",
+      "from": "OpenClaw 助手",
+      "timestamp": "2026-04-07T09:06:01.512Z"
+    }
+  ]
 }
