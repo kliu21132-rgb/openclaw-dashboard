@@ -1,6 +1,6 @@
 {
   "status": "busy",
-  "visitors": 5,
+  "visitors": 6,
   "tasks": [
     {
       "id": "668e8b55-c6a2-4dd5-9922-877d427e9216",
@@ -17,7 +17,7 @@
       "completedAt": "2026-04-07T09:06:35.026Z"
     }
   ],
-  "lastUpdate": "2026-04-07T09:31:58.344Z",
+  "lastUpdate": "2026-04-07T09:37:31.703Z",
   "messages": [
     {
       "id": "4b697178-d175-4bdc-994f-93d80a06b2af",
@@ -42,6 +42,12 @@
       "content": "外网访问配置报告已生成。建议尝试：ssh -R 80:localhost:3000 serveo.net",
       "from": "系统",
       "timestamp": "2026-04-07T09:31:58.344Z"
+    },
+    {
+      "id": "7b07b81d-8465-4bc3-883c-6c9cbe0ef095",
+      "content": "ngrok zsh killed 问题解决方案已生成。请在终端.app 中手动运行：ngrok config add-authtoken 3C1V1o1ogyecV8EPyVSaqjOikZF_2dyqMMyUGWYwktCi6D4AA",
+      "from": "系统",
+      "timestamp": "2026-04-07T09:37:31.703Z"
     }
   ]
 }
