@@ -17,7 +17,7 @@
       "completedAt": "2026-04-07T09:06:35.026Z"
     }
   ],
-  "lastUpdate": "2026-04-07T09:44:59.893Z",
+  "lastUpdate": "2026-04-07T09:48:40.980Z",
   "messages": [
     {
       "id": "4b697178-d175-4bdc-994f-93d80a06b2af",
@@ -54,6 +54,12 @@
       "content": "外网访问最终方案已生成。推荐：1) 局域网访问 http://30.165.9.80:3000 2) 终端运行 ssh -R 80:localhost:3000 nokey.io",
       "from": "系统",
       "timestamp": "2026-04-07T09:44:59.893Z"
+    },
+    {
+      "id": "8a7c7291-5993-4d44-890b-41e1f4e27d19",
+      "content": "Railway 部署指南已生成。请在终端执行：cd /Users/liukun/.openclaw/workspace/web-dashboard && ./node_modules/.bin/railway login",
+      "from": "系统",
+      "timestamp": "2026-04-07T09:48:40.980Z"
     }
   ]
 }
